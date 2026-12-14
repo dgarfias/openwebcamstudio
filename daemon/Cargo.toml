@@ -1,0 +1,48 @@
+[package]
+name    = "vinoopeneffects-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "vinoopeneffects-daemon"
+path = "src/main.rs"
+
+[features]
+default = ["npu"]
+npu = ["oe_core/npu"]
+
+[dependencies]
+shared = { package = "vinoopeneffects-shared", path = "../shared" }
+oe_core = { package = "vinoopeneffects-core", path = "../core", default-features = false }
+
+anyhow.workspace    = true
+thiserror.workspace = true
+tokio.workspace     = true
+zbus.workspace      = true
+zvariant.workspace  = true
+tracing.workspace            = true
+tracing-subscriber.workspace = true
+
+gstreamer.workspace       = true
+gstreamer-video.workspace = true
+gstreamer-app.workspace   = true
+gstreamer-base.workspace  = true
+gstreamer-gl.workspace    = true
+
+# v0_3_34 enables pw_stream_trigger_process (driving the virtual source cadence).
+pipewire = { workspace = true, features = ["v0_3_34"] }
+
+
+image.workspace = true
+libc.workspace  = true
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+futures-util.workspace = true
+serde.workspace        = true
+# p2p: the D-Bus interface tests serve on a socket pair, with no bus.
+zbus = { workspace = true, features = ["p2p"] }
+tempfile = "3"
+zbus_xml = "5"

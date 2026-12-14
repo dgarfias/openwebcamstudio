@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<node name="/io/github/karanshukla/vinoopeneffects/Daemon">
+  <interface name="io.github.karanshukla.vinoopeneffects.Effects1">
+
+    <!-- Returns ["portrait_blur","bg_replace"] -->
+    <method name="ListEffects">
+      <arg name="effect_ids" type="as" direction="out" />
+    </method>
+
+    <method name="SetEnabled">
+      <arg name="id" type="s" direction="in" />
+      <arg name="on" type="b" direction="in" />
+    </method>
+
+    <method name="SetParam">
+      <arg name="id" type="s" direction="in" />
+      <arg name="key" type="s" direction="in" />
+      <arg name="value" type="v" direction="in" />
+    </method>
+
+    <method name="SetBypass">
+      <arg name="on" type="b" direction="in" />
+    </method>
+
+    <method name="GetBypass">
+      <arg name="on" type="b" direction="out" />
+    </method>
+
+    <!-- Returns a{sv} of current params for this effect -->
+    <method name="GetParams">
+      <arg name="id" type="s" direction="in" />
+      <arg name="params" type="a{sv}" direction="out" />
+    </method>
+
+    <!-- Returns all effects and their enabled state + params in one call -->
+    <method name="GetAllState">
+      <arg name="state" type="a{sv}" direction="out" />
+    </method>
+
+    <signal name="EffectChanged">
+      <arg name="id" type="s" direction="out" />
+      <arg name="params" type="a{sv}" direction="out" />
+    </signal>
+
+    <signal name="BypassChanged">
+      <arg name="on" type="b" direction="out" />
+    </signal>
+
+  </interface>
+</node>

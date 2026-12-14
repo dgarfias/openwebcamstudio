@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<node name="/io/github/karanshukla/vinoopeneffects/Daemon">
+  <interface name="io.github.karanshukla.vinoopeneffects.Daemon1">
+
+    <method name="Start" />
+    <method name="Stop" />
+
+    <!-- Terminate the daemon process (tears down the pipeline, then exits
+        cleanly). Clients use this to release the camera when no client wants
+        the daemon kept alive. Stop only halts the pipeline; the process lives. -->
+    <method name="Quit" />
+
+    <!-- "auto" | "cpu" | "npu". Unknown value raises InvalidArgs.
+        Requested-but-unavailable is accepted and reported, not an error,
+        so scripts don't race hardware. -->
+    <method name="SetInferenceProvider">
+      <arg name="provider" type="s" direction="in" />
+    </method>
+
+    <!-- Forget recorded NPU compile failures and reload the models on the
+        current provider. Returns whether a failure was recorded. -->
+    <method name="RetryInference">
+      <arg name="cleared" type="b" direction="out" />
+    </method>
+
+    <!-- "running" | "idle" | "error" | "stopped". Changes are announced via the
+        StatusChanged signal below, not org.freedesktop.DBus.Properties.PropertiesChanged
+        (avoids a receive_status_changed naming collision in generated proxies). -->
+    <property name="Status" type="s" access="read">
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="false" />
+    </property>
+
+    <!-- models_ready, output_sink, virtual_camera, error, inference_requested,
+        inference_active, inference_available, inference_detail,
+        inference_degraded (b: an NPU exists but the models aren't all on it) -->
+    <property name="Capabilities" type="a{sv}" access="read">
+      <annotation name="org.freedesktop.DBus.Property.EmitsChangedSignal" value="false" />
+    </property>
+
+    <signal name="StatusChanged">
+      <arg name="new_status" type="s" direction="out" />
+    </signal>
+
+    <signal name="InferenceChanged">
+      <arg name="active" type="s" direction="out" />
+      <arg name="detail" type="s" direction="out" />
+    </signal>
+
+  </interface>
+</node>
