@@ -43,7 +43,7 @@ pub fn ort_library_verdict(resolved: Option<&Path>, has_openvino: bool) -> Check
                     "onnxruntime",
                     Status::Warn,
                     format!("{} (CPU-only, OpenVINO EP not present)", path.display()),
-                    Some("install OpenVINO runtime with `ovfetch install --prefix ~/.local/lib/vinoopeneffects/ort`".into()),
+                    Some("install OpenVINO runtime with `ovfetch install --prefix ~/.local/lib/open-webcam-studio/ort`".into()),
                 )
             }
         }
@@ -52,7 +52,7 @@ pub fn ort_library_verdict(resolved: Option<&Path>, has_openvino: bool) -> Check
             "onnxruntime",
             Status::Fail,
             "libonnxruntime.so not found in runtime search paths",
-            Some("install onnxruntime with `ovfetch install --prefix ~/.local/lib/vinoopeneffects/ort` or set ORT_DYLIB_PATH".into()),
+            Some("install onnxruntime with `ovfetch install --prefix ~/.local/lib/open-webcam-studio/ort` or set ORT_DYLIB_PATH".into()),
         ),
     }
 }
@@ -71,7 +71,7 @@ pub fn npu_failure_verdict(record: Option<&crate::npu_failure::Record>) -> Check
             "npu-failure",
             Status::Warn,
             format!("auto skips the NPU after a recorded failure: {}", r.reason),
-            Some("check the NPU driver and compiler with `ovfetch detect`, then run `vinoopeneffects-ctl inference --retry`".into()),
+            Some("check the NPU driver and compiler with `ovfetch detect`, then run `open-webcam-studio-ctl inference --retry`".into()),
         ),
     }
 }
@@ -116,18 +116,18 @@ pub fn npu_hardware_verdict(nodes: crate::accel::Nodes) -> Check {
 pub fn runtime_dirs(home: Option<&Path>) -> Vec<PathBuf> {
     let mut dirs = Vec::new();
     if let Some(h) = home {
-        dirs.push(h.join(".local/lib/vinoopeneffects/ort"));
+        dirs.push(h.join(".local/lib/open-webcam-studio/ort"));
     }
     // Same as the daemon's search: the binary's own prefix, for `--prefix DIR` installs.
     if let Ok(exe) = std::env::current_exe()
         && let Some(prefix) = exe.parent().and_then(Path::parent)
     {
-        dirs.push(prefix.join("lib/vinoopeneffects/ort"));
-        dirs.push(prefix.join("lib64/vinoopeneffects/ort"));
+        dirs.push(prefix.join("lib/open-webcam-studio/ort"));
+        dirs.push(prefix.join("lib64/open-webcam-studio/ort"));
     }
-    dirs.push(PathBuf::from("/usr/lib/vinoopeneffects/ort"));
-    dirs.push(PathBuf::from("/usr/lib64/vinoopeneffects/ort"));
-    dirs.push(PathBuf::from("/usr/local/lib/vinoopeneffects/ort"));
+    dirs.push(PathBuf::from("/usr/lib/open-webcam-studio/ort"));
+    dirs.push(PathBuf::from("/usr/lib64/open-webcam-studio/ort"));
+    dirs.push(PathBuf::from("/usr/local/lib/open-webcam-studio/ort"));
     dirs
 }
 
@@ -186,7 +186,7 @@ mod tests {
 
     #[test]
     fn test_ort_library_verdict_cpu_only() {
-        let path = PathBuf::from("/usr/lib64/vinoopeneffects/ort/libonnxruntime.so");
+        let path = PathBuf::from("/usr/lib64/open-webcam-studio/ort/libonnxruntime.so");
         let c = ort_library_verdict(Some(&path), false);
         assert_eq!(c.status, Status::Warn);
         assert!(c.detail.contains("CPU-only"));
@@ -194,7 +194,7 @@ mod tests {
 
     #[test]
     fn test_ort_library_verdict_openvino() {
-        let path = PathBuf::from("/usr/lib64/vinoopeneffects/ort/libonnxruntime.so");
+        let path = PathBuf::from("/usr/lib64/open-webcam-studio/ort/libonnxruntime.so");
         let c = ort_library_verdict(Some(&path), true);
         assert_eq!(c.status, Status::Ok);
         assert!(c.detail.contains("OpenVINO"));

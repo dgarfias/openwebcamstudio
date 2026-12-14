@@ -117,7 +117,7 @@ pub fn model_verdict(
 pub fn model_search_dirs(home: Option<&Path>) -> Vec<PathBuf> {
     let mut dirs = Vec::new();
     if let Some(h) = home {
-        dirs.push(h.join(".local/share/vinoopeneffects/models"));
+        dirs.push(h.join(".local/share/open-webcam-studio/models"));
     }
     dirs.extend(system_model_dirs());
     dirs
@@ -135,7 +135,7 @@ pub fn system_model_dirs() -> Vec<PathBuf> {
         .into_iter()
         .chain([PathBuf::from("/usr/local"), PathBuf::from("/usr")])
     {
-        let dir = prefix.join("share/vinoopeneffects/models");
+        let dir = prefix.join("share/open-webcam-studio/models");
         if !dirs.contains(&dir) {
             dirs.push(dir);
         }
@@ -206,8 +206,8 @@ mod tests {
     fn system_model_dirs_cover_both_prefixes_once() {
         let dirs = system_model_dirs();
         for want in [
-            "/usr/local/share/vinoopeneffects/models",
-            "/usr/share/vinoopeneffects/models",
+            "/usr/local/share/open-webcam-studio/models",
+            "/usr/share/open-webcam-studio/models",
         ] {
             assert_eq!(
                 dirs.iter()

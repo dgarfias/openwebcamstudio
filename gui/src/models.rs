@@ -23,8 +23,8 @@ impl UserPaths {
 
     fn under(data: &Path, cache: &Path) -> Self {
         Self {
-            models: data.join("vinoopeneffects/models"),
-            cache: cache.join("vinoopeneffects"),
+            models: data.join("open-webcam-studio/models"),
+            cache: cache.join("open-webcam-studio"),
         }
     }
 
@@ -105,7 +105,7 @@ fn stop_daemon() -> anyhow::Result<()> {
         conn.call_method(
             Some(shared::dbus::SERVICE_NAME),
             shared::dbus::OBJECT_PATH,
-            Some("io.github.karanshukla.vinoopeneffects.Daemon1"),
+            Some("io.github.dgarfias.openwebcamstudio.Daemon1"),
             "Quit",
             &(),
         )
@@ -152,7 +152,7 @@ mod tests {
         let blobs = paths.cache.join("openvino");
         std::fs::create_dir_all(&blobs).unwrap();
         std::fs::write(blobs.join("blob"), [0u8; 24]).unwrap();
-        let backgrounds = root.join("data/vinoopeneffects/backgrounds");
+        let backgrounds = root.join("data/open-webcam-studio/backgrounds");
         std::fs::create_dir_all(&backgrounds).unwrap();
         std::fs::write(backgrounds.join("mine.jpg"), b"jpg").unwrap();
         paths
@@ -173,7 +173,7 @@ mod tests {
         assert_eq!(paths.size(), 0);
         assert!(
             root.path()
-                .join("data/vinoopeneffects/backgrounds/mine.jpg")
+                .join("data/open-webcam-studio/backgrounds/mine.jpg")
                 .is_file()
         );
     }

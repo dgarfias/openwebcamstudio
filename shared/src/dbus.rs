@@ -2,12 +2,12 @@ use std::collections::HashMap;
 
 use zvariant::{OwnedValue, Str};
 
-pub const SERVICE_NAME: &str = "io.github.karanshukla.vinoopeneffects.Daemon";
-pub const OBJECT_PATH: &str = "/io/github/karanshukla/vinoopeneffects/Daemon";
+pub const SERVICE_NAME: &str = "io.github.dgarfias.openwebcamstudio.Daemon";
+pub const OBJECT_PATH: &str = "/io/github/dgarfias/openwebcamstudio/Daemon";
 
-pub const DAEMON_INTERFACE: &str = "io.github.karanshukla.vinoopeneffects.Daemon1";
-pub const EFFECTS_INTERFACE: &str = "io.github.karanshukla.vinoopeneffects.Effects1";
-pub const DEVICES_INTERFACE: &str = "io.github.karanshukla.vinoopeneffects.Devices1";
+pub const DAEMON_INTERFACE: &str = "io.github.dgarfias.openwebcamstudio.Daemon1";
+pub const EFFECTS_INTERFACE: &str = "io.github.dgarfias.openwebcamstudio.Effects1";
+pub const DEVICES_INTERFACE: &str = "io.github.dgarfias.openwebcamstudio.Devices1";
 
 pub const EFFECT_IDS: [&str; 2] = ["portrait_blur", "bg_replace"];
 

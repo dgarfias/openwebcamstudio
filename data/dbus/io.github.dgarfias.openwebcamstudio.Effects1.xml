@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
-<node name="/io/github/karanshukla/vinoopeneffects/Daemon">
-  <interface name="io.github.karanshukla.vinoopeneffects.Effects1">
+<node name="/io/github/dgarfias/openwebcamstudio/Daemon">
+  <interface name="io.github.dgarfias.openwebcamstudio.Effects1">
 
     <!-- Returns ["portrait_blur","bg_replace"] -->
     <method name="ListEffects">

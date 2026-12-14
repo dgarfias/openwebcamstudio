@@ -2,7 +2,7 @@ use std::path::{Path, PathBuf};
 
 use super::types::{Check, Status};
 
-pub const VIRTUAL_CAMERA_NODE_NAME: &str = "vinoopeneffects";
+pub const VIRTUAL_CAMERA_NODE_NAME: &str = "open-webcam-studio";
 
 pub fn pipewire_verdict(running: bool) -> Check {
     if running {

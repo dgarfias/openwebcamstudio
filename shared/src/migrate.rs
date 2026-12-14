@@ -9,17 +9,17 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const OLD_APP_DIR: &str = "openeffects";
-const NEW_APP_DIR: &str = "vinoopeneffects";
-const OLD_UNIT: &str = "openeffectsd.service";
-const NEW_UNIT: &str = "vinoopeneffects-daemon.service";
-const OLD_DROPIN_DIR: &str = "openeffectsd.service.d";
-const NEW_DROPIN_DIR: &str = "vinoopeneffects-daemon.service.d";
+const OLD_APP_DIR: &str = "vinoopeneffects";
+const NEW_APP_DIR: &str = "open-webcam-studio";
+const OLD_UNIT: &str = "vinoopeneffects-daemon.service";
+const NEW_UNIT: &str = "open-webcam-studio-daemon.service";
+const OLD_DROPIN_DIR: &str = "vinoopeneffects-daemon.service.d";
+const NEW_DROPIN_DIR: &str = "open-webcam-studio-daemon.service.d";
 
 /// Environment variable renames applied to moved drop-in `*.conf` files.
 const ENV_RENAMES: &[(&str, &str)] = &[
-    ("OE_EP", "VINOOPENEFFECTS_EP"),
-    ("OE_MODELS_DEST", "VINOOPENEFFECTS_MODELS_DEST"),
+    ("VINOOPENEFFECTS_EP", "OPEN_WEBCAM_STUDIO_EP"),
+    ("VINOOPENEFFECTS_MODELS_DEST", "OPEN_WEBCAM_STUDIO_MODELS_DEST"),
 ];
 
 /// What a migration run did. Every entry is a human-readable line.

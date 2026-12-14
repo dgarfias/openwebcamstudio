@@ -75,7 +75,7 @@ async fn run() -> anyhow::Result<()> {
         start_pipeline_now(&state, &pipeline_tx).await?;
     }
 
-    info!("vinoopeneffects-daemon is running on the session bus");
+    info!("open-webcam-studio-daemon is running on the session bus");
     wait_for_shutdown(&mut shutdown_rx).await?;
     let _ = pipeline_tx.send(PipelineCommand::Shutdown).await;
     let _ = worker.join();

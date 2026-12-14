@@ -16,6 +16,8 @@ pub fn present(parent: &impl IsA<gtk::Widget>) {
             "© 2026 David Garfias\nForked from vinoOpenEffects © 2026 Karan Shukla\nBased on openeffects © Aryan Kushwaha and contributors",
         )
         .license_type(gtk::License::Gpl30)
+        .website("https://github.com/dgarfias/openwebcamstudio")
+        .issue_url("https://github.com/dgarfias/openwebcamstudio/issues")
         .build();
 
     about.add_credit_section(

@@ -1,5 +1,5 @@
 [package]
-name    = "vinoopeneffects-core"
+name    = "open-webcam-studio-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,7 +10,7 @@ default = ["npu"]
 npu = ["ort/load-dynamic", "ort/openvino"]
 
 [dependencies]
-shared = { package = "vinoopeneffects-shared", path = "../shared" }
+shared = { package = "open-webcam-studio-shared", path = "../shared" }
 
 anyhow.workspace  = true
 serde.workspace   = true

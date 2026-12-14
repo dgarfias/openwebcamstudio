@@ -185,7 +185,7 @@ impl DaemonState {
         values.insert("node_name".into(), str_value(&self.virtual_camera_name));
         values.insert(
             "description".into(),
-            str_value("vinoOpenEffects Virtual Camera"),
+            str_value("Open Webcam Studio Virtual Camera"),
         );
         values.insert("sink".into(), str_value(&self.output_sink));
         if self.output_sink.starts_with("pipewire:") {
@@ -558,7 +558,7 @@ mod tests {
         assert!(!info.contains_key("media.class"));
         assert!(!info.contains_key("verified"));
 
-        state.output_sink = "pipewire:vinoopeneffects".into();
+        state.output_sink = "pipewire:open-webcam-studio".into();
         state.virtual_camera_verified = Some(true);
         let info = state.virtual_camera_info();
         assert_eq!(

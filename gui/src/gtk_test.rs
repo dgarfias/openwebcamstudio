@@ -1,7 +1,7 @@
 //! GTK runs on one thread per process, but the test harness gives every test
 //! its own. `run` sends a test body to a single long-lived GTK thread, so
 //! widget tests can be separate `#[test]`s. Without a display the body is
-//! skipped, unless `VINOOPENEFFECTS_REQUIRE_DISPLAY` is set (CI sets it).
+//! skipped, unless `OPEN_WEBCAM_STUDIO_REQUIRE_DISPLAY` is set (CI sets it).
 
 use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
 use std::sync::mpsc::{Sender, channel};

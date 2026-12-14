@@ -31,8 +31,8 @@ FILES = ["model/IAT_main.py", "model/blocks.py", "model/global_net.py", "best_Ep
 PTH_SHA256 = "6fb32236152283d3f3633ea1b79601c7e819efbf9d87d6b4767e1db0f1f3435b"
 
 models_dir = os.environ.get(
-    "VINOOPENEFFECTS_MODELS_DEST",
-    os.path.join(os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share")), "vinoopeneffects", "models"),
+    "OPEN_WEBCAM_STUDIO_MODELS_DEST",
+    os.path.join(os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share")), "open-webcam-studio", "models"),
 )
 dest = os.path.join(models_dir, "iat_lowlight")
 here = os.path.dirname(os.path.abspath(__file__))

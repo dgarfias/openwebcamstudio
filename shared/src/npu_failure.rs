@@ -20,7 +20,7 @@ pub struct Record {
 }
 
 pub fn default_path() -> Option<PathBuf> {
-    dirs::state_dir().map(|d| d.join("vinoopeneffects/npu-failure.toml"))
+    dirs::state_dir().map(|d| d.join("open-webcam-studio/npu-failure.toml"))
 }
 
 /// The record at `path` if it was made on `current`; a stale one is deleted.

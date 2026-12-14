@@ -12,7 +12,7 @@ python3 -c 'import tomllib' 2>/dev/null || {
     exit 1
 }
 
-dest_root="${VINOOPENEFFECTS_MODELS_DEST:-${XDG_DATA_HOME:-$HOME/.local/share}/vinoopeneffects/models}"
+dest_root="${OPEN_WEBCAM_STUDIO_MODELS_DEST:-${XDG_DATA_HOME:-$HOME/.local/share}/open-webcam-studio/models}"
 
 for manifest in "$models_src"/*/manifest.toml; do
     id="$(basename "$(dirname "$manifest")")"

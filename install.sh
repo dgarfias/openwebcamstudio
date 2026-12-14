@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Install or upgrade vinoOpenEffects from a GitHub release:
+# Install or upgrade Open Webcam Studio from a GitHub release:
 #
-#   curl -fsSL https://github.com/karanshukla/vinoOpenEffects/releases/latest/download/install.sh | bash
+#   curl -fsSL https://github.com/dgarfias/openwebcamstudio/releases/latest/download/install.sh | bash
 #
 # Options go after `bash -s --`, e.g. `| bash -s -- --no-gui`:
 #
@@ -20,8 +20,8 @@
 # systemd files, onnxruntime through ovfetch (fetching ovfetch's release
 # binary, hash-pinned, if it isn't installed) and the models, then restarts
 # the daemon if it was running. Nothing is built. It also leaves this script
-# as vinoopeneffects-upgrade, which the GUI's Check for Updates runs, and
-# `vinoopeneffects-upgrade --uninstall` removes it all again.
+# as open-webcam-studio-upgrade, which the GUI's Check for Updates runs, and
+# `open-webcam-studio-upgrade --uninstall` removes it all again.
 #
 # From a checkout, scripts/install.sh builds from source instead.
 
@@ -29,8 +29,8 @@
 # cut short must not run half a script.
 set -euo pipefail
 
-REPO="karanshukla/vinoOpenEffects"
-ASSET="vinoopeneffects-x86_64-linux.tar.gz"
+REPO="dgarfias/openwebcamstudio"
+ASSET="open-webcam-studio-x86_64-linux.tar.gz"
 
 main() {
     local tag="${VINO_UPDATE_TAG:-}" script=install.sh arg
@@ -58,8 +58,8 @@ main() {
 
     # Where the assets are: a mirror, or CI's file:// fake release.
     local base
-    if [ -n "${VINOOPENEFFECTS_RELEASE_BASE:-}" ]; then
-        base="$VINOOPENEFFECTS_RELEASE_BASE"
+    if [ -n "${OPEN_WEBCAM_STUDIO_RELEASE_BASE:-}" ]; then
+        base="$OPEN_WEBCAM_STUDIO_RELEASE_BASE"
     elif [ -n "$tag" ]; then
         base="https://github.com/$REPO/releases/download/$tag"
     else
@@ -93,8 +93,8 @@ main() {
 
     tar -xzf "$work/$ASSET" -C "$work" --no-same-owner
     # The uninstaller comes from the release too: nothing but this script is kept on disk.
-    [ -x "$work/vinoopeneffects/scripts/$script" ] || { echo "✗ $ASSET has no scripts/$script" >&2; exit 1; }
-    "$work/vinoopeneffects/scripts/$script" "${args[@]}" </dev/null
+    [ -x "$work/open-webcam-studio/scripts/$script" ] || { echo "✗ $ASSET has no scripts/$script" >&2; exit 1; }
+    "$work/open-webcam-studio/scripts/$script" "${args[@]}" </dev/null
 }
 
 main "$@"

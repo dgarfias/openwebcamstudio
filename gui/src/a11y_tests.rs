@@ -1,7 +1,7 @@
 //! Accessibility regression tests: every control in the window has a name a
 //! screen reader can read, decorative images are hidden, and the custom CSS
 //! keeps WCAG AA text contrast. The widget test needs a display; without one
-//! it prints `skipping: ...`, unless `VINOOPENEFFECTS_REQUIRE_DISPLAY` is set
+//! it prints `skipping: ...`, unless `OPEN_WEBCAM_STUDIO_REQUIRE_DISPLAY` is set
 //! (CI sets it), in which case it fails.
 
 use std::cell::RefCell;
@@ -203,7 +203,7 @@ fn font_sizes_follow_text_scaling() {
 /// Initialise GTK + libadwaita with the test accessibility backend, or say
 /// why not.
 pub(crate) fn init_gtk() -> bool {
-    let data = std::env::temp_dir().join("vinoopeneffects-a11y-test");
+    let data = std::env::temp_dir().join("open-webcam-studio-a11y-test");
     // SAFETY: no other test reads these variables, and GTK isn't running yet.
     unsafe {
         std::env::set_var("GTK_A11Y", "test");
@@ -213,7 +213,7 @@ pub(crate) fn init_gtk() -> bool {
         Ok(()) => true,
         Err(err) => {
             assert!(
-                std::env::var_os("VINOOPENEFFECTS_REQUIRE_DISPLAY").is_none(),
+                std::env::var_os("OPEN_WEBCAM_STUDIO_REQUIRE_DISPLAY").is_none(),
                 "GTK failed to initialise: {err}"
             );
             eprintln!("skipping: no display for GTK ({err})");

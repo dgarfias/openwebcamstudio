@@ -1,16 +1,16 @@
 [package]
-name    = "vinoopeneffects-ctl"
+name    = "open-webcam-studio-ctl"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 authors.workspace = true
 
 [[bin]]
-name = "vinoopeneffects-ctl"
+name = "open-webcam-studio-ctl"
 path = "src/main.rs"
 
 [dependencies]
-shared = { package = "vinoopeneffects-shared", path = "../shared" }
+shared = { package = "open-webcam-studio-shared", path = "../shared" }
 
 anyhow.workspace             = true
 tokio.workspace              = true

@@ -9,27 +9,27 @@ than a guarantee across all hardware.
 | Provider | How it is selected | Behavior |
 |---|---|---|
 | **NPU** (Intel, OpenVINO EP) | `auto` when a `/dev/accel/accel*` node bound to `intel_vpu` exists (AMD `amdxdna` nodes are ignored) and the loaded ONNX Runtime includes the OpenVINO provider; or explicitly via `npu` | Runs all models, including Auto light |
-| **GPU** (OpenVINO EP) | `VINOOPENEFFECTS_EP=gpu` only (`auto` never picks it, and the saved setting only accepts `auto`, `cpu`, or `npu`) | Same models as the NPU path; not yet benchmarked |
+| **GPU** (OpenVINO EP) | `OPEN_WEBCAM_STUDIO_EP=gpu` only (`auto` never picks it, and the saved setting only accepts `auto`, `cpu`, or `npu`) | Same models as the NPU path; not yet benchmarked |
 | **CPU** | `auto` when no usable NPU is available, or explicitly via `cpu` | Runs all models except Auto light, which stays disabled |
 
 Provider selection and fallback rules:
 
 - **Configuration:** Change the provider with
-  `vinoopeneffects-ctl inference auto|cpu|npu` (saved to `state.toml` and
-  swappable while streaming) or override it via `VINOOPENEFFECTS_EP` in the
+  `open-webcam-studio-ctl inference auto|cpu|npu` (saved to `state.toml` and
+  swappable while streaming) or override it via `OPEN_WEBCAM_STUDIO_EP` in the
   daemon's environment. See [architecture.md](architecture.md#inference) for
   internal details.
 - **Fallback and degraded state:** Both `auto` and `npu` fall back to CPU
   without interrupting video if the runtime lacks the OpenVINO provider, the
   user cannot open `/dev/accel`, or a model fails to compile for the NPU. When
   an NPU is present but not used, the state is reported as *degraded* (with
-  reason and fix) in the daemon log, `vinoopeneffects-ctl status`,
-  `vinoopeneffects-ctl inference`, `doctor`, and a GUI banner. Machines without
+  reason and fix) in the daemon log, `open-webcam-studio-ctl status`,
+  `open-webcam-studio-ctl inference`, `doctor`, and a GUI banner. Machines without
   an NPU run on CPU normally without being marked degraded.
 - **Compile failure cache:** An NPU compile failure is recorded under
-  `$XDG_STATE_HOME/vinoopeneffects/`, keyed by the NPU driver and runtime
+  `$XDG_STATE_HOME/open-webcam-studio/`, keyed by the NPU driver and runtime
   versions, so `auto` skips the NPU on later starts until
-  `vinoopeneffects-ctl inference --retry` or a driver/runtime upgrade. Explicit
+  `open-webcam-studio-ctl inference --retry` or a driver/runtime upgrade. Explicit
   `npu` always retries.
 - **Strict GPU mode:** Only an explicit `gpu` setting returns an error instead
   of falling back if it cannot be satisfied.
@@ -47,8 +47,8 @@ uses (`ls -l /dev/accel`).
 matched to your NPU and driver (or the newest build on CPU-only machines). That
 build includes the CPU provider as well, so there is no separate CPU-only
 runtime. To update an existing install, run
-`ovfetch install --prefix ~/.local/lib/vinoopeneffects/ort` (add `--build` for an
-OpenVINO newer than Intel's prebuilt wheels). Run `vinoopeneffects-ctl doctor`
+`ovfetch install --prefix ~/.local/lib/open-webcam-studio/ort` (add `--build` for an
+OpenVINO newer than Intel's prebuilt wheels). Run `open-webcam-studio-ctl doctor`
 to verify which runtime loaded and whether the OpenVINO provider is present.
 
 ## Measured inference latency
@@ -70,7 +70,7 @@ NPU execution was confirmed on hardware via `npu_busy_time_us`.
 
 ### NPU load time and the compile cache
 
-OpenVINO caches compiled models in `~/.cache/vinoopeneffects/openvino` (~6 MB
+OpenVINO caches compiled models in `~/.cache/open-webcam-studio/openvino` (~6 MB
 for the four bundled models). Load times (ms per model) measured 2026-10-15 on
 the same XPS 13 (NPU driver 1.35.0, ONNX Runtime 1.24.1 with OpenVINO 2026.4.1)
 using `--bench-inference` on the NPU:
@@ -115,8 +115,8 @@ bilinear upscaling for now.
 ### Reproducing
 
 ```bash
-VINOOPENEFFECTS_EP=cpu vinoopeneffects-daemon --bench-inference [ITERS] [FRAME.png]
-VINOOPENEFFECTS_EP=npu vinoopeneffects-daemon --bench-inference [ITERS] [FRAME.png]
+OPEN_WEBCAM_STUDIO_EP=cpu open-webcam-studio-daemon --bench-inference [ITERS] [FRAME.png]
+OPEN_WEBCAM_STUDIO_EP=npu open-webcam-studio-daemon --bench-inference [ITERS] [FRAME.png]
 scripts/bench-video.sh [CLIP] [SECONDS]   # whole pipeline on a real clip: latency, CPU time, power
 ```
 
@@ -131,7 +131,7 @@ energy (RAPL) requires root.
   reaches 720p in MJPEG is still treated as native 720p.
 - **USB bandwidth limits on raw modes:** Observed 2026-10-13 on the Dell XPS 13
   integrated webcam: raw YUYV at 1080p caps at 5 fps over USB. An app opening
-  the physical camera in that mode will lag; select **vinoOpenEffects Virtual
+  the physical camera in that mode will lag; select **Open Webcam Studio Virtual
   Camera** instead.
 - **Dynamic frame rate:** Some UVC webcams allow auto-exposure to drop the frame
   rate in dim light when `exposure_dynamic_framerate` is enabled, and another
@@ -140,5 +140,5 @@ energy (RAPL) requires root.
   `v4l2-ctl -d /dev/video0 -c exposure_dynamic_framerate=0` (does not persist
   across replug or reboot).
 - **IR sensors:** Laptops with Windows Hello cameras expose an IR device node
-  alongside the RGB webcam. `vinoopeneffects-ctl doctor` tags each node (`RGB`,
+  alongside the RGB webcam. `open-webcam-studio-ctl doctor` tags each node (`RGB`,
   `IR`, `meta`) and warns if the selected camera is an IR sensor.

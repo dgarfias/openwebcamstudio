@@ -3,7 +3,7 @@
 use std::process::Command;
 
 /// The systemd user unit `scripts/install.sh` installs.
-pub const UNIT: &str = "vinoopeneffects-daemon.service";
+pub const UNIT: &str = "open-webcam-studio-daemon.service";
 
 fn systemctl(args: &[&str]) -> std::io::Result<std::process::Output> {
     Command::new("systemctl").arg("--user").args(args).output()
@@ -33,8 +33,8 @@ pub const SESSION_TARGET: &str = "graphical-session.target";
 
 /// What to do when [`SESSION_TARGET`] isn't active, for the CLI, the GUI and `doctor`.
 pub const NO_SESSION_TARGET_FIX: &str = "start the daemon from your compositor instead: \
-    `exec systemctl --user start vinoopeneffects-daemon` (sway), \
-    `exec-once = systemctl --user start vinoopeneffects-daemon` (Hyprland), \
+    `exec systemctl --user start open-webcam-studio-daemon` (sway), \
+    `exec-once = systemctl --user start open-webcam-studio-daemon` (Hyprland), \
     or run the compositor under sway-systemd or uwsm";
 
 /// Whether this session started `graphical-session.target`. `None` if systemctl couldn't be run.

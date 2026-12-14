@@ -1593,6 +1593,121 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
+name = "open-webcam-studio"
+version = "0.1.4"
+dependencies = [
+ "anyhow",
+ "async-channel",
+ "dirs",
+ "futures-util",
+ "gstreamer",
+ "gtk4",
+ "libadwaita",
+ "open-webcam-studio-shared",
+ "serde",
+ "tempfile",
+ "tokio",
+ "toml",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+ "zbus_xml",
+ "zbus_xmlgen",
+ "zvariant",
+]
+
+[[package]]
+name = "open-webcam-studio-core"
+version = "0.1.4"
+dependencies = [
+ "anyhow",
+ "dirs",
+ "image",
+ "open-webcam-studio-shared",
+ "ort",
+ "serde",
+ "sha2",
+ "tempfile",
+ "toml",
+ "tracing",
+]
+
+[[package]]
+name = "open-webcam-studio-ctl"
+version = "0.1.4"
+dependencies = [
+ "anyhow",
+ "clap",
+ "futures-util",
+ "open-webcam-studio-shared",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+ "zvariant",
+]
+
+[[package]]
+name = "open-webcam-studio-daemon"
+version = "0.1.4"
+dependencies = [
+ "anyhow",
+ "futures-util",
+ "gstreamer",
+ "gstreamer-app",
+ "gstreamer-base",
+ "gstreamer-gl",
+ "gstreamer-video",
+ "image",
+ "libc",
+ "open-webcam-studio-core",
+ "open-webcam-studio-shared",
+ "pipewire",
+ "serde",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+ "zbus_xml",
+ "zvariant",
+]
+
+[[package]]
+name = "open-webcam-studio-integration-tests"
+version = "0.1.4"
+dependencies = [
+ "anyhow",
+ "gstreamer",
+ "gstreamer-app",
+ "open-webcam-studio-shared",
+ "tokio",
+ "zbus",
+ "zvariant",
+]
+
+[[package]]
+name = "open-webcam-studio-shared"
+version = "0.1.4"
+dependencies = [
+ "anyhow",
+ "dirs",
+ "libc",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror",
+ "toml",
+ "tracing",
+ "zbus",
+ "zvariant",
+]
+
+[[package]]
 name = "option-ext"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2516,121 +2631,6 @@ name = "version-compare"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "03c2856837ef78f57382f06b2b8563a2f512f7185d732608fd9176cb3b8edf0e"
-
-[[package]]
-name = "vinoopeneffects"
-version = "0.1.4"
-dependencies = [
- "anyhow",
- "async-channel",
- "dirs",
- "futures-util",
- "gstreamer",
- "gtk4",
- "libadwaita",
- "serde",
- "tempfile",
- "tokio",
- "toml",
- "tracing",
- "tracing-subscriber",
- "vinoopeneffects-shared",
- "zbus",
- "zbus_xml",
- "zbus_xmlgen",
- "zvariant",
-]
-
-[[package]]
-name = "vinoopeneffects-core"
-version = "0.1.4"
-dependencies = [
- "anyhow",
- "dirs",
- "image",
- "ort",
- "serde",
- "sha2",
- "tempfile",
- "toml",
- "tracing",
- "vinoopeneffects-shared",
-]
-
-[[package]]
-name = "vinoopeneffects-ctl"
-version = "0.1.4"
-dependencies = [
- "anyhow",
- "clap",
- "futures-util",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "vinoopeneffects-shared",
- "zbus",
- "zvariant",
-]
-
-[[package]]
-name = "vinoopeneffects-daemon"
-version = "0.1.4"
-dependencies = [
- "anyhow",
- "futures-util",
- "gstreamer",
- "gstreamer-app",
- "gstreamer-base",
- "gstreamer-gl",
- "gstreamer-video",
- "image",
- "libc",
- "pipewire",
- "serde",
- "tempfile",
- "thiserror",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "vinoopeneffects-core",
- "vinoopeneffects-shared",
- "zbus",
- "zbus_xml",
- "zvariant",
-]
-
-[[package]]
-name = "vinoopeneffects-integration-tests"
-version = "0.1.4"
-dependencies = [
- "anyhow",
- "gstreamer",
- "gstreamer-app",
- "tokio",
- "vinoopeneffects-shared",
- "zbus",
- "zvariant",
-]
-
-[[package]]
-name = "vinoopeneffects-shared"
-version = "0.1.4"
-dependencies = [
- "anyhow",
- "dirs",
- "libc",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror",
- "toml",
- "tracing",
- "zbus",
- "zvariant",
-]
 
 [[package]]
 name = "wasi"

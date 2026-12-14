@@ -37,7 +37,7 @@ a native PipeWire virtual camera (`NV12`) for browsers, Google Meet, Zoom, and O
     pipeline from scratch.
 - **Polished GTK 4 / Libadwaita GUI:**
   - Visual thumbnail cards for custom backgrounds in
-    `~/.local/share/vinoopeneffects/backgrounds/`.
+    `~/.local/share/open-webcam-studio/backgrounds/`.
   - Non-blocking, low-latency live preview (`leaky` queue + multi-threaded
     conversion) safe to open mid-call alongside Google Meet / browsers.
 
@@ -48,8 +48,8 @@ a native PipeWire virtual camera (`NV12`) for browsers, Google Meet, Zoom, and O
 - **Portrait Blur** — adjustable blur strength
 - **On-demand physical camera** — webcam LED stays off while idle and only opens
   when an app streams from the virtual camera
-- **CLI & GUI control** over D-Bus (`vinoopeneffects`, `vinoopeneffects-ctl`,
-  `vinoopeneffects-daemon`)
+- **CLI & GUI control** over D-Bus (`open-webcam-studio`, `open-webcam-studio-ctl`,
+  `open-webcam-studio-daemon`)
 
 ## Building from source
 
@@ -65,7 +65,7 @@ a native PipeWire virtual camera (`NV12`) for browsers, Google Meet, Zoom, and O
 ### Build
 
 ```bash
-cargo build --release -p vinoopeneffects-daemon -p vinoopeneffects-ctl -p vinoopeneffects --features vinoopeneffects-daemon/npu
+cargo build --release -p open-webcam-studio-daemon -p open-webcam-studio-ctl -p open-webcam-studio --features open-webcam-studio-daemon/npu
 ```
 
 ## License & Attribution

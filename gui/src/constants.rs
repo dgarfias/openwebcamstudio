@@ -1,11 +1,11 @@
 //! Static lookup tables shared across the effect cards: app id, toggle-group
 //! option lists and built-in presets.
 
-pub const APP_ID: &str = "io.github.karanshukla.vinoopeneffects";
+pub const APP_ID: &str = "io.github.dgarfias.openwebcamstudio";
 
 /// The virtual camera's PipeWire node name, which the preview targets. Must
 /// match the daemon's `PIPEWIRE_NODE_NAME`.
-pub const VCAM_NODE_NAME: &str = "vinoopeneffects";
+pub const VCAM_NODE_NAME: &str = "open-webcam-studio";
 
 /// Background card modes, mapped onto the `portrait_blur` / `bg_replace`
 /// enable flags. The card's switch is "off".

@@ -1,6 +1,6 @@
 # Security
 
-vinoOpenEffects captures frames from your webcam, runs local ML models on each
+Open Webcam Studio captures frames from your webcam, runs local ML models on each
 frame, and publishes the output as a PipeWire virtual camera. It runs under your
 regular user account (never as root) and is controlled over the D-Bus session
 bus. Because a bug could expose your camera feed, the pipeline treats video data
@@ -8,7 +8,7 @@ as sensitive as the physical camera itself.
 
 ## Reporting
 
-Use [private vulnerability reporting](https://github.com/karanshukla/vinoOpenEffects/security/advisories/new)
+Use [private vulnerability reporting](https://github.com/dgarfias/openwebcamstudio/security/advisories/new)
 rather than opening a public issue for exploitable bugs.
 
 If the vulnerability also affects
@@ -28,7 +28,7 @@ you explicitly run a download script, and every download is integrity-checked:
 | IAT checkpoint (experimental) | `scripts/export-iat.py` | Pinned upstream commit, checkpoint SHA-256, and exported model SHA-256 against its manifest |
 
 The daemon verifies each model's SHA-256 against its manifest when resolving it,
-and `vinoopeneffects-ctl doctor` repeats the verification on demand.
+and `open-webcam-studio-ctl doctor` repeats the verification on demand.
 
 ## Threat model
 

@@ -491,10 +491,10 @@ void main() {
         fn metadata() -> Option<&'static gst::subclass::ElementMetadata> {
             static META: LazyLock<gst::subclass::ElementMetadata> = LazyLock::new(|| {
                 gst::subclass::ElementMetadata::new(
-                    "vinoOpenEffects GPU Effects",
+                    "Open Webcam Studio GPU Effects",
                     "Filter/Effect/Video",
                     "Zero-copy GPU background replacement via OpenGL ES shader + Intel NPU",
-                    "vinoOpenEffects",
+                    "Open Webcam Studio",
                 )
             });
             Some(&*META)

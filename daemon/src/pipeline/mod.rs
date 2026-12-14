@@ -69,7 +69,7 @@ pub enum PipelineCommand {
     /// Replace the worker's config and push it onto the live capture elements.
     /// Carries the whole `AppState`, so the worker keeps no per-key mapping.
     ApplyEffects(AppState),
-    /// Persisted choice; `VINOOPENEFFECTS_EP`, when set, still wins.
+    /// Persisted choice; `OPEN_WEBCAM_STUDIO_EP`, when set, still wins.
     SetInferenceProvider(shared::config::InferenceProvider),
     Shutdown,
 }

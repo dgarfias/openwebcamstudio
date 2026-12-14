@@ -7,11 +7,11 @@ link here whenever longer explanation is needed.
 ## Process model
 
 ```
- vinoopeneffects (GUI)      vinoopeneffects-ctl (CLI)      scripts, Waybar, ...
+ open-webcam-studio (GUI)      open-webcam-studio-ctl (CLI)      scripts, Waybar, ...
           │                          │                            │
           └──────────── D-Bus session bus ────────────────────────┘
                                      │
-                          vinoopeneffects-daemon
+                          open-webcam-studio-daemon
               ┌──────────────────────┼───────────────────────┐
          D-Bus server          GStreamer worker         PipeWire provide node
          (tokio)               (its own thread)         (its own pw_main_loop thread)
@@ -19,7 +19,7 @@ link here whenever longer explanation is needed.
 
 The project ships three binaries. Only the daemon accesses the camera, ML
 models, or PipeWire; the GUI and CLI are stateless D-Bus clients. CI enforces
-this separation: the `core` job fails if `vinoopeneffects-core` links GStreamer,
+this separation: the `core` job fails if `open-webcam-studio-core` links GStreamer,
 GTK, libadwaita, or PipeWire, or if either client depends on `core` or `daemon`
 rather than `shared` alone (preventing ONNX Runtime from being linked into the
 GUI).
@@ -33,15 +33,15 @@ GUI).
 | `tests/integration` | `videotestsrc` pipeline tests and `#[ignore]`d D-Bus round-trip tests that require a running daemon |
 
 The daemon starts on demand: both the D-Bus activation file and the systemd user
-unit (`Type=dbus`) invoke `vinoopeneffects-daemon --start` on the first client
+unit (`Type=dbus`) invoke `open-webcam-studio-daemon --start` on the first client
 call. Before loading configuration, the daemon migrates any pre-fork
 `openeffects` state (see
 [install.md](install.md#upgrading-from-openeffects)).
 
 ## D-Bus API
 
-The daemon owns `io.github.karanshukla.vinoopeneffects.Daemon` at object path
-`/io/github/karanshukla/vinoopeneffects/Daemon` on the session bus only. The
+The daemon owns `io.github.dgarfias.openwebcamstudio.Daemon` at object path
+`/io/github/dgarfias/openwebcamstudio/Daemon` on the session bus only. The
 introspection XML files in [`data/dbus/`](../data/dbus) define the contract:
 
 | Interface | Members |
@@ -52,7 +52,7 @@ introspection XML files in [`data/dbus/`](../data/dbus) define the contract:
 
 Effect IDs are `center_stage`, `portrait_blur`, `bg_replace`, `studio_light`,
 and `reactions`. The daemon maintains one canonical `AppState`, persists it to
-`~/.config/vinoopeneffects/state.toml`, and sends the full state snapshot to the
+`~/.config/open-webcam-studio/state.toml`, and sends the full state snapshot to the
 worker on every update instead of re-parsing individual keys.
 
 ## The camera opens only when someone is watching
@@ -253,7 +253,7 @@ the mean is too noisy and the previous pivot is held.
 
 **Auto light** uses an IAT low-light model on the NPU only (it takes ~850 ms per
 frame on CPU, so it never runs on CPU). Rather than using the model's RGB output
-directly (which over-brightens well-lit scenes and shifts colors), vinoOpenEffects
+directly (which over-brightens well-lit scenes and shifts colors), Open Webcam Studio
 extracts only the luminance ratio relative to the input as a low-resolution gain
 map, EMA-smooths it, applies it to the full-resolution frame, and fades it out
 with a mean-luma gate in well-lit rooms. Without an NPU or the model file, Auto
@@ -309,7 +309,7 @@ A hold-to-confirm debounce ensures a held gesture fires only one burst.
 
 Inference runs through ONNX Runtime via the `ort` crate. Models are discovered
 by `<dir>/<id>/manifest.toml` in search order:
-`~/.local/share/vinoopeneffects/models`, `share/vinoopeneffects/models` under
+`~/.local/share/open-webcam-studio/models`, `share/open-webcam-studio/models` under
 the binary's prefix, `/usr/local/share`, and `/usr/share`. Each model is
 verified against its manifest SHA-256 before loading.
 
@@ -331,7 +331,7 @@ at session load (taking 365 ms with a cold cache). Stale load results are
 discarded if a provider swap occurred in between.
 
 At daemon startup, enabled effects' models are also compiled once and dropped so
-OpenVINO's compile cache (`~/.cache/vinoopeneffects/openvino`) is already warm
+OpenVINO's compile cache (`~/.cache/open-webcam-studio/openvino`) is already warm
 before a consumer connects. A model that fails to load is cached as failed and
 logged once instead of retrying every frame.
 
@@ -344,10 +344,10 @@ replacement background) rather than exposing the raw room behind you.
 With the default `npu` feature, `libonnxruntime.so` is loaded dynamically at
 startup from `ORT_DYLIB_PATH`, or the first match in:
 
-1. `~/.local/share/vinoopeneffects/ort`
-2. `~/.local/lib/vinoopeneffects/ort`
-3. `<prefix>/lib[64]/vinoopeneffects/ort`
-4. `/usr/{lib,lib64,local/lib}/vinoopeneffects/ort`
+1. `~/.local/share/open-webcam-studio/ort`
+2. `~/.local/lib/open-webcam-studio/ort`
+3. `<prefix>/lib[64]/open-webcam-studio/ort`
+4. `/usr/{lib,lib64,local/lib}/open-webcam-studio/ort`
 
 This applies to CPU inference as well: an `npu` build without `libonnxruntime.so`
 runs no models. Building with `--no-default-features` links a CPU-only runtime
@@ -355,7 +355,7 @@ statically instead.
 
 ### Execution provider selection and runtime swaps
 
-- **Precedence:** `VINOOPENEFFECTS_EP` overrides the saved `[inference] provider`
+- **Precedence:** `OPEN_WEBCAM_STUDIO_EP` overrides the saved `[inference] provider`
   in `state.toml`.
 - **Fallback:** Both `auto` and explicit `npu` fall back to CPU if no NPU is
   available, the runtime lacks the OpenVINO provider, or NPU compilation fails
@@ -364,10 +364,10 @@ statically instead.
   `inference_degraded` whenever an NPU is present but not running all models.
   Only explicit `gpu` is strict and errors rather than falling back to CPU.
 - **Compile failure memory:** An NPU compile failure logs once at error level
-  and writes `$XDG_STATE_HOME/vinoopeneffects/npu-failure.toml` tagged with the
+  and writes `$XDG_STATE_HOME/open-webcam-studio/npu-failure.toml` tagged with the
   current NPU driver and runtime versions. `auto` skips the NPU while that
   record matches; explicit `npu` retries and clears the record on success, and
-  `RetryInference` (`vinoopeneffects-ctl inference --retry`) clears it and
+  `RetryInference` (`open-webcam-studio-ctl inference --retry`) clears it and
   reloads.
 - **Live provider swaps:** Changing providers builds a new engine off the frame
   path and reloads every active model on the target provider while frames keep

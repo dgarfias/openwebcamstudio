@@ -1,12 +1,12 @@
 [Unit]
-Description=vinoOpenEffects webcam effects daemon
+Description=Open Webcam Studio webcam effects daemon
 After=pipewire.service wireplumber.service graphical-session.target
 Requires=pipewire.service
 
 [Service]
 Type=dbus
-BusName=io.github.karanshukla.vinoopeneffects.Daemon
-ExecStart=@bindir@/vinoopeneffects-daemon --start
+BusName=io.github.dgarfias.openwebcamstudio.Daemon
+ExecStart=@bindir@/open-webcam-studio-daemon --start
 Restart=on-failure
 UMask=0077
 NoNewPrivileges=yes

@@ -554,7 +554,7 @@ fn ensure_preset_images() -> Vec<(String, PathBuf)> {
     let Some(base_dir) = dirs::data_dir().or_else(dirs::runtime_dir) else {
         return Vec::new();
     };
-    let dir = base_dir.join("vinoopeneffects/backgrounds");
+    let dir = base_dir.join("open-webcam-studio/backgrounds");
     let _ = std::fs::create_dir_all(&dir);
     let mut result: Vec<(String, PathBuf)> = BG_IMAGE_PRESETS
         .iter()

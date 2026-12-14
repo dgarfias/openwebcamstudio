@@ -92,7 +92,7 @@ fn run_inner(
 
     let stream = pw::stream::StreamRc::new(
         core,
-        "vinoopeneffects-source",
+        "open-webcam-studio-source",
         properties! {
             *pw::keys::MEDIA_TYPE => "Video",
             *pw::keys::MEDIA_CATEGORY => "Source",
@@ -100,7 +100,7 @@ fn run_inner(
             // WirePlumber only offers `Video/Source` nodes to consumers as cameras.
             *pw::keys::MEDIA_CLASS => "Video/Source",
             *pw::keys::NODE_NAME => PIPEWIRE_NODE_NAME,
-            *pw::keys::NODE_DESCRIPTION => "vinoOpenEffects Virtual Camera",
+            *pw::keys::NODE_DESCRIPTION => "Open Webcam Studio Virtual Camera",
         },
     )?;
 

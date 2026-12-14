@@ -1,43 +1,43 @@
-# `vinoopeneffects-ctl` CLI reference
+# `open-webcam-studio-ctl` CLI reference
 
-`vinoopeneffects-ctl` is the command-line client for the vinoOpenEffects daemon.
-It is a stateless D-Bus client: every command communicates with a running `vinoopeneffects-daemon`
+`open-webcam-studio-ctl` is the command-line client for the Open Webcam Studio daemon.
+It is a stateless D-Bus client: every command communicates with a running `open-webcam-studio-daemon`
 over the session bus, so the daemon must be running first.
 
 ```bash
-systemctl --user start vinoopeneffects-daemon   # or: vinoopeneffects-daemon --start
+systemctl --user start open-webcam-studio-daemon   # or: open-webcam-studio-daemon --start
 ```
 
 Every command prints help with `--help`; effect subcommands print their current
 state when run with no flags.
 
 ```bash
-vinoopeneffects-ctl --help
-vinoopeneffects-ctl studio-light --help
+open-webcam-studio-ctl --help
+open-webcam-studio-ctl studio-light --help
 ```
 
 ## Quick start
 
 ```bash
-vinoopeneffects-ctl start                       # arm the virtual camera
-vinoopeneffects-ctl portrait-blur --on --strength 70
-vinoopeneffects-ctl background ~/Pictures/office.jpg
-vinoopeneffects-ctl studio-light --on --intensity 60 --brightness 10
-vinoopeneffects-ctl status
+open-webcam-studio-ctl start                       # arm the virtual camera
+open-webcam-studio-ctl portrait-blur --on --strength 70
+open-webcam-studio-ctl background ~/Pictures/office.jpg
+open-webcam-studio-ctl studio-light --on --intensity 60 --brightness 10
+open-webcam-studio-ctl status
 ```
 
 ## Daemon lifecycle
 
 | Command                         | Description                                                                                         |
 | ------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `vinoopeneffects-ctl start`          | Arm the virtual camera. The real camera opens on demand when a consumer (browser, OBS, …) connects. |
-| `vinoopeneffects-ctl stop`           | Tear down the pipeline and release the camera.                                                      |
-| `vinoopeneffects-ctl status`         | Print status plus capabilities (execution provider, model readiness, output sink).            |
-| `vinoopeneffects-ctl status --short` | One-word status, e.g. for Waybar.                                                                   |
-| `vinoopeneffects-ctl status --json`  | Machine-readable status.                                                                            |
-| `vinoopeneffects-ctl inference [ep]` | View or switch the inference execution provider (`auto`, `cpu`, `npu`); `--retry` retries a failed NPU. |
-| `vinoopeneffects-ctl doctor`         | Run diagnostic checks across daemon, NPU, models, cameras, and pipeline.                            |
-| `vinoopeneffects-ctl watch`          | Stream `EffectChanged` signals until interrupted (Ctrl-C).                                          |
+| `open-webcam-studio-ctl start`          | Arm the virtual camera. The real camera opens on demand when a consumer (browser, OBS, …) connects. |
+| `open-webcam-studio-ctl stop`           | Tear down the pipeline and release the camera.                                                      |
+| `open-webcam-studio-ctl status`         | Print status plus capabilities (execution provider, model readiness, output sink).            |
+| `open-webcam-studio-ctl status --short` | One-word status, e.g. for Waybar.                                                                   |
+| `open-webcam-studio-ctl status --json`  | Machine-readable status.                                                                            |
+| `open-webcam-studio-ctl inference [ep]` | View or switch the inference execution provider (`auto`, `cpu`, `npu`); `--retry` retries a failed NPU. |
+| `open-webcam-studio-ctl doctor`         | Run diagnostic checks across daemon, NPU, models, cameras, and pipeline.                            |
+| `open-webcam-studio-ctl watch`          | Stream `EffectChanged` signals until interrupted (Ctrl-C).                                          |
 
 Any command targeting the daemon starts it first if it is not already running
 (via the systemd user unit, falling back to D-Bus activation).
@@ -47,12 +47,12 @@ Any command targeting the daemon starts it first if it is not already running
 View or switch the machine-learning execution provider between CPU and NPU at runtime:
 
 ```bash
-vinoopeneffects-ctl inference          # show requested, active, available EPs, and any fallback detail
-vinoopeneffects-ctl inference npu      # switch to Intel NPU (OpenVINO EP)
-vinoopeneffects-ctl inference cpu      # switch to CPU
-vinoopeneffects-ctl inference auto     # auto-select NPU if present, CPU otherwise
-vinoopeneffects-ctl inference --retry  # clear a recorded NPU compile failure and reload
-vinoopeneffects-ctl inference --json   # machine-readable output
+open-webcam-studio-ctl inference          # show requested, active, available EPs, and any fallback detail
+open-webcam-studio-ctl inference npu      # switch to Intel NPU (OpenVINO EP)
+open-webcam-studio-ctl inference cpu      # switch to CPU
+open-webcam-studio-ctl inference auto     # auto-select NPU if present, CPU otherwise
+open-webcam-studio-ctl inference --retry  # clear a recorded NPU compile failure and reload
+open-webcam-studio-ctl inference --json   # machine-readable output
 ```
 
 `active` is reported as *degraded* when an NPU is present but not all models run
@@ -60,22 +60,22 @@ on it; `detail` explains the reason and how to fix it, and `status` shows the
 same warning. A failed NPU compilation is recorded so `auto` stays on CPU across
 restarts until you run `--retry` or upgrade the NPU driver or runtime.
 
-Provider selections are saved to `~/.config/vinoopeneffects/state.toml` under
+Provider selections are saved to `~/.config/open-webcam-studio/state.toml` under
 `[inference] provider`. Switching providers while streaming loads the new models
 alongside the old ones so frames continue flowing until the new sessions are
-ready. If `VINOOPENEFFECTS_EP` is set in the daemon's environment, it overrides
+ready. If `OPEN_WEBCAM_STUDIO_EP` is set in the daemon's environment, it overrides
 the saved setting.
 
 ## Autostart
 
 Control whether the daemon starts automatically with your desktop session
-(`systemctl --user enable/disable vinoopeneffects-daemon.service`):
+(`systemctl --user enable/disable open-webcam-studio-daemon.service`):
 
 | Command | Description |
 |---|---|
-| `vinoopeneffects-ctl autostart enable` | Start the daemon automatically when the graphical session begins. |
-| `vinoopeneffects-ctl autostart disable` | Stop starting it automatically. |
-| `vinoopeneffects-ctl autostart status` | Show whether autostart is enabled and whether the daemon is running. |
+| `open-webcam-studio-ctl autostart enable` | Start the daemon automatically when the graphical session begins. |
+| `open-webcam-studio-ctl autostart disable` | Stop starting it automatically. |
+| `open-webcam-studio-ctl autostart status` | Show whether autostart is enabled and whether the daemon is running. |
 
 The unit uses `WantedBy=graphical-session.target`. GNOME and KDE Plasma activate
 that target automatically; sway and Hyprland only do so under systemd
@@ -90,7 +90,7 @@ Inspect the system environment, models, NPU hardware, camera classifications,
 and daemon health in one command:
 
 ```bash
-vinoopeneffects-ctl doctor
+open-webcam-studio-ctl doctor
 ```
 
 Checks performed:
@@ -117,7 +117,7 @@ Checks performed:
 Machine-readable JSON output for bug reports or scripts:
 
 ```bash
-vinoopeneffects-ctl doctor --json
+open-webcam-studio-ctl doctor --json
 ```
 
 Exits with status `1` if any check returns `FAIL`, and `0` otherwise.
@@ -135,7 +135,7 @@ Exits with status `1` if any check returns `FAIL`, and `0` otherwise.
 List every effect with its on/off state:
 
 ```bash
-vinoopeneffects-ctl effects
+open-webcam-studio-ctl effects
 # [on ] center_stage
 # [off] portrait_blur
 # ...
@@ -146,9 +146,9 @@ vinoopeneffects-ctl effects
 Works for any effect using its kebab-case name:
 
 ```bash
-vinoopeneffects-ctl enable portrait-blur
-vinoopeneffects-ctl disable studio-light
-vinoopeneffects-ctl toggle reactions
+open-webcam-studio-ctl enable portrait-blur
+open-webcam-studio-ctl disable studio-light
+open-webcam-studio-ctl toggle reactions
 ```
 
 ### Master passthrough
@@ -158,9 +158,9 @@ through untouched. Individual effect settings are preserved and restored when
 passthrough is turned back off.
 
 ```bash
-vinoopeneffects-ctl passthrough --on    # bypass all effects (raw camera)
-vinoopeneffects-ctl passthrough --off   # re-enable effects
-vinoopeneffects-ctl passthrough         # print current state
+open-webcam-studio-ctl passthrough --on    # bypass all effects (raw camera)
+open-webcam-studio-ctl passthrough --off   # re-enable effects
+open-webcam-studio-ctl passthrough         # print current state
 ```
 
 | Flag | Notes |
@@ -177,9 +177,9 @@ current state.
 ### Center Stage
 
 ```bash
-vinoopeneffects-ctl center-stage --on --zoom tight --mode single
-vinoopeneffects-ctl center-stage --crop-left 40 --crop-right 40
-vinoopeneffects-ctl center-stage            # print current state
+open-webcam-studio-ctl center-stage --on --zoom tight --mode single
+open-webcam-studio-ctl center-stage --crop-left 40 --crop-right 40
+open-webcam-studio-ctl center-stage            # print current state
 ```
 
 | Flag | Values | Notes |
@@ -195,7 +195,7 @@ vinoopeneffects-ctl center-stage            # print current state
 ### Portrait Blur
 
 ```bash
-vinoopeneffects-ctl portrait-blur --on --strength 75
+open-webcam-studio-ctl portrait-blur --on --strength 75
 ```
 
 | Flag | Values | Notes |
@@ -206,11 +206,11 @@ vinoopeneffects-ctl portrait-blur --on --strength 75
 ### Background replace
 
 ```bash
-vinoopeneffects-ctl background "#1e1e2e"          # solid color, enables the effect
-vinoopeneffects-ctl background ~/Pictures/bg.jpg  # image, enables the effect
-vinoopeneffects-ctl background none               # clear background and disable
-vinoopeneffects-ctl background --off              # disable, keep stored background
-vinoopeneffects-ctl background                    # print current background
+open-webcam-studio-ctl background "#1e1e2e"          # solid color, enables the effect
+open-webcam-studio-ctl background ~/Pictures/bg.jpg  # image, enables the effect
+open-webcam-studio-ctl background none               # clear background and disable
+open-webcam-studio-ctl background --off              # disable, keep stored background
+open-webcam-studio-ctl background                    # print current background
 ```
 
 | Argument / flag | Values | Notes |
@@ -221,7 +221,7 @@ vinoopeneffects-ctl background                    # print current background
 ### Studio Light
 
 ```bash
-vinoopeneffects-ctl studio-light --on --intensity 60 --brightness 10 --contrast 55
+open-webcam-studio-ctl studio-light --on --intensity 60 --brightness 10 --contrast 55
 ```
 
 | Flag | Values | Notes |
@@ -236,9 +236,9 @@ vinoopeneffects-ctl studio-light --on --intensity 60 --brightness 10 --contrast 
 Toggle the overlay effect, or trigger a one-shot emoji burst with `react`:
 
 ```bash
-vinoopeneffects-ctl reactions --on
-vinoopeneffects-ctl react thumbs-up
-vinoopeneffects-ctl react heart
+open-webcam-studio-ctl reactions --on
+open-webcam-studio-ctl react thumbs-up
+open-webcam-studio-ctl react heart
 ```
 
 Reaction ids: `thumbs-up` `thumbs-down` `heart` `joy` `tada` `clap`.
@@ -247,9 +247,9 @@ Reaction ids: `thumbs-up` `thumbs-down` `heart` `joy` `tada` `clap`.
 ## Camera
 
 ```bash
-vinoopeneffects-ctl camera list            # active camera marked with '*'
-vinoopeneffects-ctl camera select /dev/video0
-vinoopeneffects-ctl camera info            # virtual-camera node details
+open-webcam-studio-ctl camera list            # active camera marked with '*'
+open-webcam-studio-ctl camera select /dev/video0
+open-webcam-studio-ctl camera info            # virtual-camera node details
 ```
 
 | Command              | Description                                                  |
@@ -265,9 +265,9 @@ vinoopeneffects-ctl camera info            # virtual-camera node details
 mainly an escape hatch / scripting primitive.
 
 ```bash
-vinoopeneffects-ctl set studio_light.brightness 10
-vinoopeneffects-ctl set center_stage.zoom tight
-vinoopeneffects-ctl set bg_replace.background "#000000"
+open-webcam-studio-ctl set studio_light.brightness 10
+open-webcam-studio-ctl set center_stage.zoom tight
+open-webcam-studio-ctl set bg_replace.background "#000000"
 ```
 
 Values are parsed as `true`/`false` → bool, integers → number, everything else →
@@ -278,16 +278,16 @@ string.
 Waybar module:
 
 ```json
-"custom/vinoopeneffects": {
-    "exec": "vinoopeneffects-ctl status --short",
+"custom/open-webcam-studio": {
+    "exec": "open-webcam-studio-ctl status --short",
     "interval": 5,
-    "on-click": "vinoopeneffects-ctl toggle portrait-blur"
+    "on-click": "open-webcam-studio-ctl toggle portrait-blur"
 }
 ```
 
 Bind keys (Hyprland example):
 
 ```ini
-bind = $mod, F1, exec, vinoopeneffects-ctl toggle portrait-blur
-bind = $mod, F2, exec, vinoopeneffects-ctl react thumbs-up
+bind = $mod, F1, exec, open-webcam-studio-ctl toggle portrait-blur
+bind = $mod, F2, exec, open-webcam-studio-ctl react thumbs-up
 ```

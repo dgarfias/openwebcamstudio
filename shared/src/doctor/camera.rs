@@ -69,7 +69,7 @@ pub fn selected_camera_verdict(selected: &str, cameras: &[CameraNode]) -> Check 
         None => selected_check(
             Status::Warn,
             format!("configured camera '{selected}' was not found in enumerated devices"),
-            Some("vinoopeneffects-ctl camera list".into()),
+            Some("open-webcam-studio-ctl camera list".into()),
         ),
     }
 }
@@ -99,7 +99,7 @@ fn auto_select_verdict(rgb: Option<&CameraNode>, no_cameras: bool) -> Check {
 }
 
 fn configured_camera_verdict(node: &CameraNode, rgb_alt: Option<&CameraNode>) -> Check {
-    let switch_to_rgb = || rgb_alt.map(|alt| format!("vinoopeneffects-ctl camera {}", alt.path));
+    let switch_to_rgb = || rgb_alt.map(|alt| format!("open-webcam-studio-ctl camera {}", alt.path));
     match node.class {
         CameraClass::Rgb => selected_check(
             Status::Ok,
@@ -372,7 +372,7 @@ mod tests {
         let check = selected_camera_verdict("/dev/video9", &cameras);
         assert_eq!(check.status, Status::Warn);
         assert!(check.detail.contains("/dev/video9"));
-        assert_eq!(check.fix, Some("vinoopeneffects-ctl camera list".into()));
+        assert_eq!(check.fix, Some("open-webcam-studio-ctl camera list".into()));
     }
 
     #[test]
@@ -398,7 +398,7 @@ mod tests {
         assert_eq!(check.status, Status::Fail);
         assert_eq!(
             check.fix,
-            Some("vinoopeneffects-ctl camera /dev/video0".into())
+            Some("open-webcam-studio-ctl camera /dev/video0".into())
         );
     }
 
@@ -491,7 +491,7 @@ mod tests {
         assert!(check.detail.contains("/dev/video0"));
         assert_eq!(
             check.fix,
-            Some("vinoopeneffects-ctl camera /dev/video0".into())
+            Some("open-webcam-studio-ctl camera /dev/video0".into())
         );
     }
 

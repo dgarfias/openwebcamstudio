@@ -2,9 +2,9 @@ use clap::{Parser, Subcommand, ValueEnum};
 
 #[derive(Debug, Parser)]
 #[command(
-    name = "vinoopeneffects-ctl",
-    about = "Control the vinoOpenEffects daemon",
-    long_about = "Control the vinoOpenEffects daemon over D-Bus.\n\n\
+    name = "open-webcam-studio-ctl",
+    about = "Control the Open Webcam Studio daemon",
+    long_about = "Control the Open Webcam Studio daemon over D-Bus.\n\n\
         Effects have friendly subcommands (portrait-blur, background). Run one\n\
         with no flags to print its current state, or pass flags to change\n\
         settings. `set` is a low-level escape hatch.",
@@ -184,7 +184,7 @@ mod tests {
     use super::*;
 
     fn parse(args: &[&str]) -> Result<Cli, clap::Error> {
-        Cli::try_parse_from(std::iter::once("vinoopeneffects-ctl").chain(args.iter().copied()))
+        Cli::try_parse_from(std::iter::once("open-webcam-studio-ctl").chain(args.iter().copied()))
     }
 
     #[test]

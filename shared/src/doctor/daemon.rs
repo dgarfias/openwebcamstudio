@@ -2,8 +2,8 @@ use std::path::{Path, PathBuf};
 
 use super::types::{Check, Status};
 
-pub const DBUS_SERVICE_NAME: &str = "io.github.karanshukla.vinoopeneffects.Daemon";
-pub const SYSTEMD_UNIT: &str = "vinoopeneffects-daemon.service";
+pub const DBUS_SERVICE_NAME: &str = "io.github.dgarfias.openwebcamstudio.Daemon";
+pub const SYSTEMD_UNIT: &str = "open-webcam-studio-daemon.service";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ActivationFileInfo {
@@ -68,7 +68,7 @@ pub fn dbus_verdict(
                             "dbus",
                             Status::Fail,
                             format!("unreachable ({err}); daemon failed on startup"),
-                            Some("journalctl --user -u vinoopeneffects-daemon.service -e".into()),
+                            Some("journalctl --user -u open-webcam-studio-daemon.service -e".into()),
                         );
                     }
                     Some(_) => {
@@ -77,7 +77,7 @@ pub fn dbus_verdict(
                             "dbus",
                             Status::Fail,
                             format!("unreachable ({err}); D-Bus activation service file exists but daemon was not activated"),
-                            Some("run 'busctl --user call org.freedesktop.DBus /org/freedesktop/DBus ReloadConfig' or 'systemctl --user start vinoopeneffects-daemon.service'".into()),
+                            Some("run 'busctl --user call org.freedesktop.DBus /org/freedesktop/DBus ReloadConfig' or 'systemctl --user start open-webcam-studio-daemon.service'".into()),
                         );
                     }
                 }
@@ -87,7 +87,7 @@ pub fn dbus_verdict(
                 "dbus",
                 Status::Fail,
                 format!("unreachable ({err})"),
-                Some("systemctl --user start vinoopeneffects-daemon.service".into()),
+                Some("systemctl --user start open-webcam-studio-daemon.service".into()),
             )
         }
     }
@@ -141,7 +141,7 @@ pub fn systemd_unit_verdict(state: UnitState, is_enabled: bool) -> Check {
             "systemd",
             Status::Fail,
             "unit failed (crashed on startup)",
-            Some("journalctl --user -u vinoopeneffects-daemon.service -e".into()),
+            Some("journalctl --user -u open-webcam-studio-daemon.service -e".into()),
         ),
         UnitState::Inactive => {
             let detail = if is_enabled {
@@ -154,14 +154,14 @@ pub fn systemd_unit_verdict(state: UnitState, is_enabled: bool) -> Check {
                 "systemd",
                 Status::Info,
                 detail,
-                Some("systemctl --user start vinoopeneffects-daemon.service".into()),
+                Some("systemctl --user start open-webcam-studio-daemon.service".into()),
             )
         }
         UnitState::NotFound => Check::new(
             "daemon",
             "systemd",
             Status::Warn,
-            "vinoopeneffects-daemon.service unit not found in systemd search paths",
+            "open-webcam-studio-daemon.service unit not found in systemd search paths",
             Some("run scripts/install.sh to install the systemd user unit".into()),
         ),
     }

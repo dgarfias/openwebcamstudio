@@ -147,10 +147,10 @@ pub fn config_verdict(path: &Path, content: Result<&str, &std::io::Error>) -> Ch
 
 pub fn probe_config_path(home: Option<&Path>) -> PathBuf {
     match home {
-        Some(h) => h.join(".config/vinoopeneffects/state.toml"),
+        Some(h) => h.join(".config/open-webcam-studio/state.toml"),
         None => dirs::config_dir()
             .unwrap_or_else(|| PathBuf::from("."))
-            .join("vinoopeneffects/state.toml"),
+            .join("open-webcam-studio/state.toml"),
     }
 }
 

@@ -18,7 +18,7 @@ pub fn reset_accel_failed() {
     ACCEL_FAILED.store(false, Ordering::Relaxed);
 }
 
-const COMPILE_FIX: &str = "check the NPU driver and compiler with `ovfetch detect`, then run `vinoopeneffects-ctl inference --retry`";
+const COMPILE_FIX: &str = "check the NPU driver and compiler with `ovfetch detect`, then run `open-webcam-studio-ctl inference --retry`";
 #[cfg(feature = "npu")]
 const RUNTIME_FIX: &str =
     "run scripts/install.sh, which installs the OpenVINO onnxruntime with `ovfetch install`";
@@ -31,7 +31,7 @@ fn fingerprint() -> failure::Fingerprint {
 fn recorded_failure() -> Option<String> {
     let record = failure::read(&failure::default_path()?, &fingerprint())?;
     Some(format!(
-        "NPU skipped after an earlier failure ({}); run `vinoopeneffects-ctl inference --retry` to try it again",
+        "NPU skipped after an earlier failure ({}); run `open-webcam-studio-ctl inference --retry` to try it again",
         record.reason
     ))
 }
@@ -133,7 +133,7 @@ pub fn available_providers() -> Vec<&'static str> {
 }
 
 pub fn env_ep() -> Option<String> {
-    std::env::var("VINOOPENEFFECTS_EP")
+    std::env::var("OPEN_WEBCAM_STUDIO_EP")
         .map(|v| v.trim().to_ascii_lowercase())
         .ok()
         .filter(|v| !v.is_empty())
@@ -334,20 +334,20 @@ pub(crate) fn npu_present() -> bool {
 fn runtime_dirs() -> Vec<std::path::PathBuf> {
     let mut dirs = Vec::new();
     if let Some(data) = dirs::data_dir() {
-        dirs.push(data.join("vinoopeneffects/ort"));
+        dirs.push(data.join("open-webcam-studio/ort"));
     }
     if let Some(home) = dirs::home_dir() {
-        dirs.push(home.join(".local/lib/vinoopeneffects/ort"));
+        dirs.push(home.join(".local/lib/open-webcam-studio/ort"));
     }
     if let Ok(exe) = std::env::current_exe()
         && let Some(prefix) = exe.parent().and_then(Path::parent)
     {
-        dirs.push(prefix.join("lib/vinoopeneffects/ort"));
-        dirs.push(prefix.join("lib64/vinoopeneffects/ort"));
+        dirs.push(prefix.join("lib/open-webcam-studio/ort"));
+        dirs.push(prefix.join("lib64/open-webcam-studio/ort"));
     }
-    dirs.push("/usr/lib/vinoopeneffects/ort".into());
-    dirs.push("/usr/lib64/vinoopeneffects/ort".into());
-    dirs.push("/usr/local/lib/vinoopeneffects/ort".into());
+    dirs.push("/usr/lib/open-webcam-studio/ort".into());
+    dirs.push("/usr/lib64/open-webcam-studio/ort".into());
+    dirs.push("/usr/local/lib/open-webcam-studio/ort".into());
     dirs
 }
 
@@ -400,7 +400,7 @@ fn load_runtime() -> &'static Result<(std::path::PathBuf, ort::environment::Envi
             },
             Err(e) => Err(format!(
                 "cannot load onnxruntime ({}): {e}; set ORT_DYLIB_PATH or install libonnxruntime.so \
-                 to ~/.local/lib/vinoopeneffects/ort",
+                 to ~/.local/lib/open-webcam-studio/ort",
                 path.display()
             )),
         }
@@ -424,7 +424,7 @@ fn loaded_runtime() -> Option<&'static Path> {
 /// Where OpenVINO keeps compiled blobs, so later starts skip the NPU compile.
 #[cfg(feature = "npu")]
 fn compile_cache_dir() -> Option<String> {
-    let dir = dirs::cache_dir()?.join("vinoopeneffects/openvino");
+    let dir = dirs::cache_dir()?.join("open-webcam-studio/openvino");
     std::fs::create_dir_all(&dir).ok()?;
     dir.to_str().map(str::to_owned)
 }

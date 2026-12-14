@@ -358,7 +358,7 @@ fn on_disk(bytes: u64, dir: &str) -> String {
 fn confirm_body(system: &[PathBuf], upgrade: bool) -> String {
     let effect = if system.is_empty() {
         let fetch = if upgrade {
-            "run vinoopeneffects-upgrade"
+            "run open-webcam-studio-upgrade"
         } else {
             "run scripts/fetch-models.sh from your checkout"
         };
@@ -407,7 +407,7 @@ mod delete_tests {
     #[test]
     fn confirm_says_how_to_get_them_back() {
         let release = confirm_body(&[], true);
-        assert!(release.contains("vinoopeneffects-upgrade"));
+        assert!(release.contains("open-webcam-studio-upgrade"));
         assert!(release.contains("stop working"));
         assert!(release.contains("backgrounds and settings are kept"));
         assert!(!release.contains("daemon"));
@@ -418,10 +418,10 @@ mod delete_tests {
     #[test]
     fn confirm_says_system_models_stay() {
         let body = confirm_body(
-            &[PathBuf::from("/usr/local/share/vinoopeneffects/models")],
+            &[PathBuf::from("/usr/local/share/open-webcam-studio/models")],
             true,
         );
-        assert!(body.contains("/usr/local/share/vinoopeneffects/models will still be used"));
+        assert!(body.contains("/usr/local/share/open-webcam-studio/models will still be used"));
         assert!(!body.contains("stop working"));
         assert!(!body.contains("daemon"));
     }
@@ -435,8 +435,8 @@ mod delete_tests {
     #[test]
     fn on_disk_shows_size_and_place() {
         assert_eq!(
-            on_disk(8_400_000, "~/.local/share/vinoopeneffects/models"),
-            "8.4\u{a0}MB in ~/.local/share/vinoopeneffects/models"
+            on_disk(8_400_000, "~/.local/share/open-webcam-studio/models"),
+            "8.4\u{a0}MB in ~/.local/share/open-webcam-studio/models"
         );
     }
 }

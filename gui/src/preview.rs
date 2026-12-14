@@ -395,7 +395,7 @@ impl Preview {
         glib::spawn_future_local(async move {
             let result = gtk::gio::spawn_blocking(|| {
                 std::process::Command::new("systemctl")
-                    .args(["--user", "restart", "wireplumber", "vinoopeneffects-daemon"])
+                    .args(["--user", "restart", "wireplumber", "open-webcam-studio-daemon"])
                     .output()
             })
             .await;

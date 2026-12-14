@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and install vinoOpenEffects from this checkout, or install a release
+# Build and install Open Webcam Studio from this checkout, or install a release
 # download's prebuilt binaries (bin/ beside scripts/; install.sh at the top
 # fetches and checks one).
 #
@@ -11,11 +11,11 @@
 # Installs binaries, D-Bus interfaces and activation file, the systemd user
 # unit, desktop entry and icons, fetches the sha256-verified ONNX models, and
 # has ovfetch (>= 0.5.0, the only source of onnxruntime) install the runtime
-# into lib/vinoopeneffects/ort, keeping a verified ovfetch install it won't replace.
+# into lib/open-webcam-studio/ort, keeping a verified ovfetch install it won't replace.
 #
 # As root it never builds (that would leave a root-owned target/): build first
-# with `cargo build --release --locked -p vinoopeneffects-daemon -p
-# vinoopeneffects-ctl -p vinoopeneffects`. Models then go to share/ under the
+# with `cargo build --release --locked -p open-webcam-studio-daemon -p
+# open-webcam-studio-ctl -p open-webcam-studio`. Models then go to share/ under the
 # prefix, and the user-session reloads run as the sudo user.
 set -euo pipefail
 
@@ -65,14 +65,14 @@ fi
 
 # From a release download, bin/ holds the binaries and nothing is built.
 prebuilt=0
-[ -x "$repo_root/bin/vinoopeneffects-daemon" ] && prebuilt=1
+[ -x "$repo_root/bin/open-webcam-studio-daemon" ] && prebuilt=1
 
 # The newest glibc symbol version the release binaries reference (v4: GLIBC_2.39).
 # Check with: objdump -T bin/* | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1
 glibc_min=2.39
 if [ "$prebuilt" = 1 ]; then
     # Before getconf, which passes on NixOS, where without nix-ld they fail with a bare ENOENT.
-    interp="$(LC_ALL=C head -c 4096 "$repo_root/bin/vinoopeneffects-daemon" |
+    interp="$(LC_ALL=C head -c 4096 "$repo_root/bin/open-webcam-studio-daemon" |
         grep -ao '/lib[0-9]*/ld-linux[-a-z0-9_]*\.so\.[0-9]*' | head -1 || true)"
     [ -z "$interp" ] || [ -e "$interp" ] ||
         die "$interp is missing: this needs a standard dynamic linker (on NixOS, enable programs.nix-ld)"
@@ -102,7 +102,7 @@ if [ -z "$ovfetch" ] || ! ovfetch_ok "$ovfetch"; then
     [ "$(uname -m)" = x86_64 ] ||
         die "no ovfetch $ovfetch_min or newer, and its release binary is x86_64 only: cargo install ovfetch --locked"
     command -v curl >/dev/null 2>&1 || die "fetching ovfetch needs curl, or: cargo install ovfetch --locked"
-    ovfetch="$prefix/lib/vinoopeneffects/bin/ovfetch"
+    ovfetch="$prefix/lib/open-webcam-studio/bin/ovfetch"
     echo "==> ovfetch $ovfetch_pin_version (release binary, sha256-pinned)"
     install -d "$(dirname "$ovfetch")"
     curl -fsSL --retry 5 --retry-all-errors --connect-timeout 20 -o "$ovfetch.part" \
@@ -118,13 +118,13 @@ bindir="$prefix/bin"
 datadir="$prefix/share"
 target="${CARGO_TARGET_DIR:-$repo_root/target}/release"
 [ "$prebuilt" = 1 ] && target="$repo_root/bin"
-app_id=io.github.karanshukla.vinoopeneffects
+app_id=io.github.dgarfias.openwebcamstudio
 
-bins=(vinoopeneffects-daemon vinoopeneffects-ctl)
-build=(-p vinoopeneffects-daemon -p vinoopeneffects-ctl)
+bins=(open-webcam-studio-daemon open-webcam-studio-ctl)
+build=(-p open-webcam-studio-daemon -p open-webcam-studio-ctl)
 if [ "$gui" = 1 ]; then
-    bins+=(vinoopeneffects)
-    build+=(-p vinoopeneffects)
+    bins+=(open-webcam-studio)
+    build+=(-p open-webcam-studio)
 fi
 
 if [ "$prebuilt" = 1 ]; then
@@ -137,7 +137,7 @@ elif [ "$as_root" = 1 ]; then
         [ -x "$target/$bin" ] ||
             die "$target/$bin is missing; as root this script doesn't build. As yourself: cargo build --release --locked ${build[*]}"
     done
-    stale="$(find shared core daemon cli gui Cargo.lock -newer "$target/vinoopeneffects-daemon" \
+    stale="$(find shared core daemon cli gui Cargo.lock -newer "$target/open-webcam-studio-daemon" \
         \( -name '*.rs' -o -name '*.toml' -o -name '*.xml' -o -name Cargo.lock \) -print -quit 2>/dev/null || true)"
     [ -z "$stale" ] ||
         echo "warning: $stale is newer than the release build; rebuild as yourself first" >&2
@@ -146,7 +146,7 @@ else
     cargo build --release --locked "${build[@]}"
 fi
 
-ortdir="$prefix/lib/vinoopeneffects/ort"
+ortdir="$prefix/lib/open-webcam-studio/ort"
 echo "==> onnxruntime (ovfetch)"
 if ovfetch_out="$("$ovfetch" install --prefix "$ortdir" "${ovfetch_args[@]}" 2>&1)"; then
     echo "$ovfetch_out"
@@ -166,10 +166,10 @@ done
 # The release's one-line installer, as the upgrade command the GUI's Check
 # for Updates runs (with VINO_UPDATE_TAG set).
 if [ "$prebuilt" = 1 ] && [ -f "$repo_root/install.sh" ]; then
-    install -m 0755 "$repo_root/install.sh" "$bindir/vinoopeneffects-upgrade"
+    install -m 0755 "$repo_root/install.sh" "$bindir/open-webcam-studio-upgrade"
 elif [ "$prebuilt" = 0 ]; then
     # A source build over a release install: the marker would still say release.
-    rm -f "$bindir/vinoopeneffects-upgrade"
+    rm -f "$bindir/open-webcam-studio-upgrade"
 fi
 
 install -d "$datadir/dbus-1/interfaces"
@@ -178,8 +178,8 @@ install -m 0644 data/dbus/*.xml "$datadir/dbus-1/interfaces/"
 install -d "$datadir/dbus-1/services" "$datadir/systemd/user"
 sed "s|@bindir@|$bindir|g" "data/dbus-services/$app_id.Daemon.service.in" \
     >"$datadir/dbus-1/services/$app_id.Daemon.service"
-sed "s|@bindir@|$bindir|g" data/systemd/vinoopeneffects-daemon.service.in \
-    >"$datadir/systemd/user/vinoopeneffects-daemon.service"
+sed "s|@bindir@|$bindir|g" data/systemd/open-webcam-studio-daemon.service.in \
+    >"$datadir/systemd/user/open-webcam-studio-daemon.service"
 
 if [ "$gui" = 1 ]; then
     install -d "$datadir/applications" \
@@ -193,7 +193,7 @@ if [ "$models" = 1 ]; then
     echo "==> Fetching models"
     # As root, HOME is /root; the daemon also searches share/ under its own prefix.
     if [ "$as_root" = 1 ]; then
-        VINOOPENEFFECTS_MODELS_DEST="$datadir/vinoopeneffects/models" ./scripts/fetch-models.sh
+        OPEN_WEBCAM_STUDIO_MODELS_DEST="$datadir/open-webcam-studio/models" ./scripts/fetch-models.sh
     else
         ./scripts/fetch-models.sh
     fi
@@ -221,7 +221,7 @@ fi
 if command -v systemctl >/dev/null 2>&1; then
     user_session systemctl --user daemon-reload >/dev/null 2>&1 || true
     # A running daemon keeps the old binary until it restarts.
-    user_session systemctl --user try-restart vinoopeneffects-daemon.service >/dev/null 2>&1 || true
+    user_session systemctl --user try-restart open-webcam-studio-daemon.service >/dev/null 2>&1 || true
 fi
 if [ "$gui" = 1 ]; then
     if command -v gtk-update-icon-cache >/dev/null 2>&1; then
@@ -254,4 +254,4 @@ if [ -e /run/.containerenv ] || [ -e /run/.toolboxenv ] || [ -e /.dockerenv ]; t
     echo "  If clients can't find the daemon, run systemctl --user daemon-reload on the host." >&2
 fi
 
-echo "==> Done. Try: vinoopeneffects-ctl status"
+echo "==> Done. Try: open-webcam-studio-ctl status"

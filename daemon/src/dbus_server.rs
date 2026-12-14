@@ -33,7 +33,7 @@ impl Daemon1Iface {
     }
 }
 
-#[interface(name = "io.github.karanshukla.vinoopeneffects.Daemon1")]
+#[interface(name = "io.github.dgarfias.openwebcamstudio.Daemon1")]
 impl Daemon1Iface {
     async fn start(&self, #[zbus(signal_emitter)] emitter: SignalEmitter<'_>) -> fdo::Result<()> {
         let app = {
@@ -152,7 +152,7 @@ impl Effects1Iface {
     }
 }
 
-#[interface(name = "io.github.karanshukla.vinoopeneffects.Effects1")]
+#[interface(name = "io.github.dgarfias.openwebcamstudio.Effects1")]
 impl Effects1Iface {
     async fn list_effects(&self) -> Vec<String> {
         EFFECT_IDS.iter().map(|id| (*id).to_string()).collect()
@@ -287,7 +287,7 @@ impl Devices1Iface {
     }
 }
 
-#[interface(name = "io.github.karanshukla.vinoopeneffects.Devices1")]
+#[interface(name = "io.github.dgarfias.openwebcamstudio.Devices1")]
 impl Devices1Iface {
     async fn list_cameras(&self) -> Vec<VariantMap> {
         let active = self.state.read().await.active_camera.clone();
@@ -764,15 +764,15 @@ mod tests {
         for (name, xml) in [
             (
                 DAEMON_INTERFACE,
-                include_str!("../../data/dbus/io.github.karanshukla.vinoopeneffects.Daemon1.xml"),
+                include_str!("../../data/dbus/io.github.dgarfias.openwebcamstudio.Daemon1.xml"),
             ),
             (
                 EFFECTS_INTERFACE,
-                include_str!("../../data/dbus/io.github.karanshukla.vinoopeneffects.Effects1.xml"),
+                include_str!("../../data/dbus/io.github.dgarfias.openwebcamstudio.Effects1.xml"),
             ),
             (
                 DEVICES_INTERFACE,
-                include_str!("../../data/dbus/io.github.karanshukla.vinoopeneffects.Devices1.xml"),
+                include_str!("../../data/dbus/io.github.dgarfias.openwebcamstudio.Devices1.xml"),
             ),
         ] {
             let published = zbus_xml::Node::from_reader(xml.as_bytes()).unwrap();

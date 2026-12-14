@@ -1,4 +1,4 @@
-//! GUI-only settings in `~/.config/vinoopeneffects/gui.toml`, apart from the
+//! GUI-only settings in `~/.config/open-webcam-studio/gui.toml`, apart from the
 //! daemon's state. A failed load gives defaults; a failed save is logged.
 
 use std::path::PathBuf;
@@ -15,7 +15,7 @@ pub struct GuiConfig {
 
 impl GuiConfig {
     fn path() -> Option<PathBuf> {
-        dirs::config_dir().map(|d| d.join("vinoopeneffects/gui.toml"))
+        dirs::config_dir().map(|d| d.join("open-webcam-studio/gui.toml"))
     }
 
     pub fn load_or_default() -> Self {

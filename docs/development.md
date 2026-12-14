@@ -38,7 +38,7 @@ Notes:
   not).
 - The GUI requires libadwaita 1.7, so on Ubuntu 24.04 and Debian 12 build only
   the daemon and CLI
-  (`cargo build -p vinoopeneffects-daemon -p vinoopeneffects-ctl`).
+  (`cargo build -p open-webcam-studio-daemon -p open-webcam-studio-ctl`).
 - On Fedora Atomic or openSUSE Aeon, install these packages inside a toolbox or
   distrobox ([install.md](install.md#fedora-atomic-and-other-image-based-distros)).
 
@@ -58,13 +58,13 @@ that otherwise skip), you also need:
 - **ONNX Runtime:** The default `npu` build dynamically loads
   `libonnxruntime.so` for both CPU and NPU inference. Install it via `ovfetch`:
   `cargo install ovfetch --locked`, then
-  `ovfetch install --prefix ~/.local/lib/vinoopeneffects/ort` (or point
+  `ovfetch install --prefix ~/.local/lib/open-webcam-studio/ort` (or point
   `ORT_DYLIB_PATH` at an existing `ovfetch` prefix). Building with
   `cargo build --no-default-features` links a CPU-only runtime statically
   instead.
 - **Models:** Run `scripts/fetch-models.sh` (idempotent) to download and
   SHA-256-verify the four bundled models into
-  `~/.local/share/vinoopeneffects/models`.
+  `~/.local/share/open-webcam-studio/models`.
 
 The `core` crate builds and tests without any of the system packages above, as
 verified by the `core` CI job on every PR.
@@ -78,7 +78,7 @@ daemon:
 
 ```bash
 scripts/install.sh                       # rebuild and reinstall; verified models and runtime are kept
-systemctl --user restart vinoopeneffects-daemon
+systemctl --user restart open-webcam-studio-daemon
 ```
 
 Reopen the GUI afterward, and re-select the camera in any app that already had
@@ -86,8 +86,8 @@ it open. To iterate quickly on the daemon alone, stop the service and run it in
 the foreground:
 
 ```bash
-systemctl --user stop vinoopeneffects-daemon
-RUST_LOG=debug cargo run -p vinoopeneffects-daemon -- --start
+systemctl --user stop open-webcam-studio-daemon
+RUST_LOG=debug cargo run -p open-webcam-studio-daemon -- --start
 ```
 
 Run `scripts/uninstall.sh` to remove the installation, user models, and compile
@@ -97,8 +97,8 @@ cache (add `--purge` to also remove configuration and backgrounds).
 
 ```bash
 cargo test --workspace                    # full test suite
-cargo test -p vinoopeneffects-core        # pure logic, no media stack
-cargo test -p vinoopeneffects-core gesture   # single module
+cargo test -p open-webcam-studio-core        # pure logic, no media stack
+cargo test -p open-webcam-studio-core gesture   # single module
 ```
 
 Tests never require a camera, NPU, audio server, or running daemon. Tests that
@@ -121,13 +121,13 @@ and call it out in the PR description.
 |---|---|
 | `fmt` | `cargo fmt --all --check` |
 | `clippy` | `cargo clippy --workspace --all-targets -- -D warnings` |
-| `test` | `cargo test --workspace` under `xvfb-run` so GUI accessibility tests (`gui/src/a11y_tests.rs`) build real widgets; `VINOOPENEFFECTS_REQUIRE_DISPLAY=1` turns GTK startup failures into test failures |
+| `test` | `cargo test --workspace` under `xvfb-run` so GUI accessibility tests (`gui/src/a11y_tests.rs`) build real widgets; `OPEN_WEBCAM_STUDIO_REQUIRE_DISPLAY=1` turns GTK startup failures into test failures |
 | `core` | Verifies crate boundaries (`core` does not link GStreamer, GTK, or PipeWire; GUI and CLI depend on `shared` only) and runs `core` tests with no media/GUI system packages installed |
-| `coverage` | `cargo llvm-cov` (excluding `daemon/src/bench.rs`): prints summary, uploads `lcov.info` artifact and reports to [Coveralls](https://coveralls.io/github/karanshukla/vinoOpenEffects), failing below 57% line coverage (Coveralls outages do not fail the job) |
+| `coverage` | `cargo llvm-cov` (excluding `daemon/src/bench.rs`): prints summary, uploads `lcov.info` artifact and reports to [Coveralls](https://coveralls.io/github/dgarfias/openwebcamstudio), failing below 57% line coverage (Coveralls outages do not fail the job) |
 | `build-npu` | `cargo check` of the daemon both with and without default features |
 | `msrv` | `cargo +1.92 test --workspace --no-run` (verifies binaries, tests, and dev-dependencies compile on MSRV) |
 | `install` | Runs `shellcheck scripts/*.sh`, verifies `install.sh` rejects an unwritable prefix before building, runs `install.sh --no-models` into a scratch prefix, verifies all installed files, tests upgrading in place, and runs `install.sh --uninstall` from a `file://` fake release (checking prefix cleanup, model/cache deletion in scratch `HOME`, retention of backgrounds/settings, and `--purge` cleanup) |
-| `release-bundle` | Creates the same `git archive` bundle as `release.yml` with a synthetic tag, builds the CLI with `--locked`, and checks `--version` reports `dev` by default and the tag when `VINOOPENEFFECTS_VERSION` is set |
+| `release-bundle` | Creates the same `git archive` bundle as `release.yml` with a synthetic tag, builds the CLI with `--locked`, and checks `--version` reports `dev` by default and the tag when `OPEN_WEBCAM_STUDIO_VERSION` is set |
 | `deny` | `cargo deny check` (`deny.toml`: licenses, advisories, and crate sources) |
 | `fedora` | `cargo build` and `cargo test --locked` inside `fedora:latest` with Fedora's `rustc` (non-blocking, since new Fedora releases can introduce independent breakage) |
 
@@ -166,13 +166,13 @@ How tagging and versioning work:
 - Pushing the tag runs `.github/workflows/release.yml`, which verifies the tag
   is on `main` and present in `CHANGELOG.md`, then publishes a GitHub Release
   with the changelog section as notes, a source archive
-  (`vinoopeneffects-vN-source.tar.gz`), prebuilt binaries
-  (`vinoopeneffects-x86_64-linux.tar.gz`, compiled on Ubuntu 26.04),
+  (`open-webcam-studio-vN-source.tar.gz`), prebuilt binaries
+  (`open-webcam-studio-x86_64-linux.tar.gz`, compiled on Ubuntu 26.04),
   `install.sh`, and `SHA256SUMS` ([install.md](install.md#from-a-release)).
 - The crate version in `Cargo.toml` is separate from the release number and does
   not bump per release. The version displayed by the GUI About dialog and
-  `vinoopeneffects-ctl --version` comes from `shared/src/version.rs`: it shows
-  `vN` only when built with `VINOOPENEFFECTS_VERSION` set (as in the release
+  `open-webcam-studio-ctl --version` comes from `shared/src/version.rs`: it shows
+  `vN` only when built with `OPEN_WEBCAM_STUDIO_VERSION` set (as in the release
   workflow's `binaries` job), and `dev` for source checkouts or source bundles
   even at a tagged commit.
 

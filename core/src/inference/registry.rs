@@ -15,7 +15,7 @@ pub struct ResolvedModel {
 pub fn search_dirs() -> Vec<PathBuf> {
     let mut dirs = Vec::new();
     if let Some(data_dir) = dirs::data_dir() {
-        dirs.push(data_dir.join("vinoopeneffects/models"));
+        dirs.push(data_dir.join("open-webcam-studio/models"));
     }
     dirs.extend(shared::doctor::models::system_model_dirs());
     dirs

@@ -1,7 +1,7 @@
 //! Whether this binary is a release or a source build.
 
-/// What release CI sets `VINOOPENEFFECTS_VERSION` to: the `vN` tag.
-const STAMP: Option<&str> = option_env!("VINOOPENEFFECTS_VERSION");
+/// What release CI sets `OPEN_WEBCAM_STUDIO_VERSION` to: the `vN` tag.
+const STAMP: Option<&str> = option_env!("OPEN_WEBCAM_STUDIO_VERSION");
 
 /// The release tag, or `dev` for any build without the stamp, so a binary says
 /// what it is wherever it was installed from. Used by `--version`, the About
@@ -12,7 +12,7 @@ pub const VERSION: &str = version_of(STAMP);
 // consecutive tags; `Cargo.toml`'s version is not the release number.
 const _: () = assert!(
     STAMP.is_none() || is_release_tag(VERSION),
-    "VINOOPENEFFECTS_VERSION must be a release tag like v7"
+    "OPEN_WEBCAM_STUDIO_VERSION must be a release tag like v7"
 );
 
 const fn version_of(stamp: Option<&str>) -> &str {

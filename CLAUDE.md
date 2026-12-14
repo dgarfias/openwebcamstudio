@@ -17,8 +17,8 @@ behaviour, update the page that owns it. How it works is in
 
 ## Fork rules
 
-- PRs go to `karanshukla/vinoOpenEffects`. Always pass
-  `--repo karanshukla/vinoOpenEffects` to `gh`; the `upstream` remote is
+- PRs go to `dgarfias/openwebcamstudio`. Always pass
+  `--repo dgarfias/openwebcamstudio` to `gh`; the `upstream` remote is
   `funinkina/openeffects` and nothing is ever pushed or PR'd there.
 - Commits are conventional (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`,
   `ci:`, `chore:`); `CHANGELOG.md` is generated from them with `git cliff`.
@@ -31,8 +31,8 @@ behaviour, update the page that owns it. How it works is in
 ```bash
 cargo build --workspace
 cargo test --workspace
-cargo test -p vinoopeneffects-core            # pure logic, no GStreamer/GTK/PipeWire
-cargo test -p vinoopeneffects-core gesture    # one module
+cargo test -p open-webcam-studio-core            # pure logic, no GStreamer/GTK/PipeWire
+cargo test -p open-webcam-studio-core gesture    # one module
 
 # What CI gates on, besides tests
 cargo fmt --all --check
@@ -41,14 +41,14 @@ cargo deny check
 cargo +1.92 test --workspace --no-run        # MSRV
 ```
 
-Crate names: `vinoopeneffects-shared`, `vinoopeneffects-core`,
-`vinoopeneffects-daemon`, `vinoopeneffects-ctl` (CLI), `vinoopeneffects` (GUI),
-`vinoopeneffects-integration-tests`.
+Crate names: `open-webcam-studio-shared`, `open-webcam-studio-core`,
+`open-webcam-studio-daemon`, `open-webcam-studio-ctl` (CLI), `open-webcam-studio` (GUI),
+`open-webcam-studio-integration-tests`.
 
 To exercise a change for real: `scripts/install.sh` (it skips verified models
 and keeps a verified onnxruntime), then
-`systemctl --user restart vinoopeneffects-daemon`, then open the virtual camera
-in an app (or the GUI preview). `vinoopeneffects-ctl doctor` checks the install.
+`systemctl --user restart open-webcam-studio-daemon`, then open the virtual camera
+in an app (or the GUI preview). `open-webcam-studio-ctl doctor` checks the install.
 
 ## CI
 
@@ -56,7 +56,7 @@ in an app (or the GUI preview). `vinoopeneffects-ctl doctor` checks the install.
 `install`, `release-bundle`, `deny` and `fedora` on every PR; `docs/development.md#ci` says what
 each one checks. The ones that bite:
 
-- `core` fails if `vinoopeneffects-core` gains a normal dependency on GStreamer,
+- `core` fails if `open-webcam-studio-core` gains a normal dependency on GStreamer,
   GTK, libadwaita or PipeWire, or if the GUI or CLI depends on `core` or the
   daemon. Clients talk to the daemon over D-Bus only, through `shared`.
 - `coverage` fails below 57% line coverage.
@@ -70,7 +70,7 @@ each one checks. The ones that bite:
 ## Gotchas
 
 - **The default `npu` feature loads onnxruntime at runtime, for CPU too.** No
-  `libonnxruntime.so` (via `ORT_DYLIB_PATH` or `~/.local/lib/vinoopeneffects/ort`)
+  `libonnxruntime.so` (via `ORT_DYLIB_PATH` or `~/.local/lib/open-webcam-studio/ort`)
   means no model runs at all. ovfetch is the only source of that runtime
   (`ovfetch install --prefix DIR`); `install.sh` and both workflows use it, and
   the required version is `ovfetch_min` in `install.sh`. Don't add another
@@ -85,7 +85,7 @@ each one checks. The ones that bite:
   and the `SPA_META_Header` param each fix a consumer crash or a black frame
   (`docs/architecture.md#the-provide-node`). Don't drop them to "simplify".
 - **The camera only opens while a consumer streams.** To test capture, open the
-  virtual camera in an app or the GUI; `vinoopeneffects-ctl start` alone only
+  virtual camera in an app or the GUI; `open-webcam-studio-ctl start` alone only
   advertises the node.
 - **D-Bus XML is the contract.** `data/dbus/*.xml` generates the GUI's proxies
   (`gui/build.rs`, `zbus_xmlgen`); change the XML, the daemon's `dbus_server.rs`

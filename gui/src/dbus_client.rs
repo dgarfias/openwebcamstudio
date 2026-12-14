@@ -96,7 +96,7 @@ async fn run(
             // Reconnecting would D-Bus-activate the daemon we just asked to quit.
             Ok(()) => break,
             Err(err) => {
-                tracing::warn!(%err, "lost connection to vinoopeneffects-daemon, retrying");
+                tracing::warn!(%err, "lost connection to open-webcam-studio-daemon, retrying");
                 let _ = update_tx.send(UiUpdate::Disconnected).await;
                 tokio::time::sleep(Duration::from_secs(2)).await;
             }

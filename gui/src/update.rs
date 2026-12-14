@@ -1,6 +1,6 @@
 //! "Check for Updates", from the primary menu: one anonymous GET to GitHub's
 //! releases API through `curl`, only when it's clicked. When a newer release
-//! is out it offers to install it with `vinoopeneffects-upgrade`, the release
+//! is out it offers to install it with `open-webcam-studio-upgrade`, the release
 //! installer `install.sh` leaves behind; a build from a checkout has none and
 //! gets the release page instead. The same steps as vino-ui's About row
 //! (karanshukla/vinoUserInterface, src/update.rs), which this workspace can't
@@ -12,7 +12,7 @@ use std::process::{Command, Stdio};
 use adw::prelude::*;
 use gtk::{gio, glib};
 
-const REPO: &str = "karanshukla/vinoOpenEffects";
+const REPO: &str = "dgarfias/openwebcamstudio";
 const CURRENT: &str = shared::version::VERSION;
 
 /// What a check found.
@@ -65,7 +65,7 @@ fn latest_tag(json: &str) -> Option<String> {
 pub(crate) fn upgrade_command() -> Option<PathBuf> {
     let path = dirs::executable_dir()
         .or_else(|| dirs::home_dir().map(|home| home.join(".local/bin")))?
-        .join("vinoopeneffects-upgrade");
+        .join("open-webcam-studio-upgrade");
     path.is_file().then_some(path)
 }
 
@@ -135,7 +135,7 @@ pub fn present(parent: &impl IsA<gtk::Widget>) {
             Ok(Found::Newer(tag)) => offer(&parent, tag),
             Ok(Found::Latest(latest)) => {
                 let body = if parts(CURRENT).is_some() {
-                    format!("vinoOpenEffects {CURRENT} is up to date.")
+                    format!("Open Webcam Studio {CURRENT} is up to date.")
                 } else {
                     format!("This is a development build. The latest release is {latest}.")
                 };
@@ -202,7 +202,7 @@ fn run_install(parent: &gtk::Widget, upgrade: PathBuf, tag: String) {
         let (heading, body) = match result {
             Ok(()) => (
                 "Updated".to_string(),
-                format!("Restart vinoOpenEffects to use {tag}."),
+                format!("Restart Open Webcam Studio to use {tag}."),
             ),
             Err(why) => (format!("Could Not Install {tag}"), why),
         };

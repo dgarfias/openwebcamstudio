@@ -1,17 +1,17 @@
 # Contributing
 
-vinoOpenEffects is developed on a single Fedora laptop with an Intel NPU and one
+Open Webcam Studio is developed on a single Fedora laptop with an Intel NPU and one
 integrated webcam, so test reports from other hardware and distros are
 especially valuable.
 
 ## Priority testing areas
 
 1. **Other cameras:** UVC webcams, external cameras, or any mode, frame rate, or
-   color issue in the virtual camera. Attach `vinoopeneffects-ctl doctor --json`
+   color issue in the virtual camera. Attach `open-webcam-studio-ctl doctor --json`
    and `v4l2-ctl --list-formats-ext -d /dev/videoN`.
 2. **Other video apps:** Zoom, Teams, OBS, Firefox, Chromium, and their Flatpak
    builds all negotiate the virtual camera slightly differently. Include the app
-   name, version, and output from `journalctl --user -u vinoopeneffects-daemon`.
+   name, version, and output from `journalctl --user -u open-webcam-studio-daemon`.
 3. **Other hardware and distros:** Different NPU generations, the OpenVINO GPU
    path, CPU-only machines, and `scripts/install.sh` on non-Fedora distros.
 
